@@ -13,12 +13,14 @@ var (
 	updateAdminSettingsRequestFieldBranding          = big.NewInt(1 << 0)
 	updateAdminSettingsRequestFieldExperimentation   = big.NewInt(1 << 1)
 	updateAdminSettingsRequestFieldAggregationPeriod = big.NewInt(1 << 2)
+	updateAdminSettingsRequestFieldCurrency          = big.NewInt(1 << 3)
 )
 
 type UpdateAdminSettingsRequest struct {
 	Branding          *trophygo.UpdateAdminSettingsBranding        `json:"branding,omitempty" url:"-"`
 	Experimentation   *trophygo.UpdateAdminSettingsExperimentation `json:"experimentation,omitempty" url:"-"`
 	AggregationPeriod *trophygo.AdminAggregationPeriod             `json:"aggregationPeriod,omitempty" url:"-"`
+	Currency          *trophygo.AdminCurrency                      `json:"currency,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -50,6 +52,13 @@ func (u *UpdateAdminSettingsRequest) SetExperimentation(experimentation *trophyg
 func (u *UpdateAdminSettingsRequest) SetAggregationPeriod(aggregationPeriod *trophygo.AdminAggregationPeriod) {
 	u.AggregationPeriod = aggregationPeriod
 	u.require(updateAdminSettingsRequestFieldAggregationPeriod)
+}
+
+// SetCurrency sets the Currency field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateAdminSettingsRequest) SetCurrency(currency *trophygo.AdminCurrency) {
+	u.Currency = currency
+	u.require(updateAdminSettingsRequestFieldCurrency)
 }
 
 func (u *UpdateAdminSettingsRequest) UnmarshalJSON(data []byte) error {

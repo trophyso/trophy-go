@@ -1679,6 +1679,83 @@ client.Users.UpdateGoal(
 </dl>
 </details>
 
+<details><summary><code>client.Users.CompleteObjective(Id, Key, request) -> *trophygo.ObjectiveCompletionResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Mark an API activation objective as completed for a user.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &trophygo.CompleteObjectiveRequest{}
+client.Users.CompleteObjective(
+        context.TODO(),
+        "user-123",
+        "finish-onboarding",
+        request,
+    )
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — The user's ID in your database.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**key:** `string` — The activation objective's key.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**completedAt:** `*string` — When the user completed the objective, in ISO 8601.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.Users.Streak(Id) -> *trophygo.StreakResponse</code></summary>
 <dl>
 <dd>
@@ -2068,7 +2145,7 @@ client.Users.Leaderboard(
 <dl>
 <dd>
 
-**run:** `*string` — Specific run date in YYYY-MM-DD format. If not provided, returns the current run.
+**run:** `*string` — Specific run date in YYYY-MM-DD format. If not provided, returns the user's current run, in their timezone, or the last run once the leaderboard has ended.
     
 </dd>
 </dl>
@@ -2697,7 +2774,7 @@ client.Leaderboards.Get(
 <dl>
 <dd>
 
-**run:** `*string` — Specific run date in YYYY-MM-DD format. If not provided, returns the current run.
+**run:** `*string` — Specific run date in YYYY-MM-DD format, on or before today in any timezone. If not provided, returns the current run, in the timezone of the user given by userId, or in UTC without one, or the last run once the leaderboard has ended.
     
 </dd>
 </dl>
@@ -4191,6 +4268,594 @@ client.Admin.Metrics.BatchEvents(
 </dl>
 </details>
 
+## Admin Plans
+<details><summary><code>client.Admin.Plans.List() -> trophygo.ListPlansResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List plans.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &admin.PlansListRequest{
+        Limit: trophygo.Int(
+            1,
+        ),
+        Skip: trophygo.Int(
+            1,
+        ),
+    }
+client.Admin.Plans.List(
+        context.TODO(),
+        request,
+    )
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**limit:** `*int` — Number of records to return.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**skip:** `*int` — Number of records to skip from the start of the list.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Admin.Plans.Create(request) -> *trophygo.CreatePlansResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create plans.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := []*trophygo.CreatePlanRequestItem{
+        &trophygo.CreatePlanRequestItem{
+            Key: "pro",
+            Name: "Pro",
+            Price: trophygo.Float64(
+                10,
+            ),
+            Interval: trophygo.AdminPlanIntervalMonth.Ptr(),
+            Worth: 120,
+        },
+        &trophygo.CreatePlanRequestItem{
+            Key: "quarterly",
+            Name: "Quarterly",
+            Price: trophygo.Float64(
+                25,
+            ),
+            Interval: trophygo.AdminPlanIntervalMonth.Ptr(),
+            IntervalCount: trophygo.Int(
+                3,
+            ),
+            Worth: 120,
+        },
+    }
+client.Admin.Plans.Create(
+        context.TODO(),
+        request,
+    )
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `trophygo.CreatePlansRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Admin.Plans.Delete() -> *trophygo.DeletePlansResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete plans by ID. Subscriptions to a deleted plan stay, with `plan` set to `null`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &admin.PlansDeleteRequest{
+        Ids: []*string{
+            trophygo.String(
+                "550e8400-e29b-41d4-a716-446655440000",
+            ),
+            trophygo.String(
+                "550e8400-e29b-41d4-a716-446655440001",
+            ),
+        },
+    }
+client.Admin.Plans.Delete(
+        context.TODO(),
+        request,
+    )
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**ids:** `*string` — Plan IDs to delete. Repeat the query param or provide a comma-separated list.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Admin.Plans.Update(request) -> *trophygo.UpdatePlansResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update plans by ID. Fields you leave out don't change.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := []*trophygo.UpdatePlanRequestItem{
+        &trophygo.UpdatePlanRequestItem{
+            Id: "550e8400-e29b-41d4-a716-446655440000",
+            Name: trophygo.String(
+                "Pro (annual)",
+            ),
+            Price: trophygo.Float64(
+                100,
+            ),
+            Interval: trophygo.AdminPlanIntervalYear.Ptr(),
+        },
+        &trophygo.UpdatePlanRequestItem{
+            Id: "550e8400-e29b-41d4-a716-446655440001",
+            Worth: trophygo.Float64(
+                150,
+            ),
+        },
+    }
+client.Admin.Plans.Update(
+        context.TODO(),
+        request,
+    )
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `trophygo.UpdatePlansRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Admin.Plans.Get(Id) -> *trophygo.AdminPlan</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get a plan by ID.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+client.Admin.Plans.Get(
+        context.TODO(),
+        "550e8400-e29b-41d4-a716-446655440000",
+    )
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — The UUID of the plan to retrieve.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Admin Subscriptions
+<details><summary><code>client.Admin.Subscriptions.List() -> trophygo.ListSubscriptionsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List a user's subscriptions.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &admin.SubscriptionsListRequest{
+        UserId: "user-123",
+        Limit: trophygo.Int(
+            1,
+        ),
+        Skip: trophygo.Int(
+            1,
+        ),
+    }
+client.Admin.Subscriptions.List(
+        context.TODO(),
+        request,
+    )
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**userId:** `string` — The user's ID in your database.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `*int` — Number of records to return.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**skip:** `*int` — Number of records to skip from the start of the list.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Admin.Subscriptions.Set(request) -> *trophygo.SetSubscriptionsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create or replace subscriptions, each matched by `userId` and `key`. Send the whole subscription each time: fields you leave out reset to their defaults.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := []*trophygo.SetSubscriptionRequestItem{
+        &trophygo.SetSubscriptionRequestItem{
+            UserId: "user-123",
+            Key: "sub_1QxYz",
+            Plan: "pro",
+            Status: trophygo.AdminSubscriptionStatusTrialing,
+            Product: trophygo.String(
+                "pro_monthly",
+            ),
+            StartedAt: trophygo.String(
+                "2026-09-10T09:00:00Z",
+            ),
+            TrialEndsAt: trophygo.String(
+                "2026-09-17T09:00:00Z",
+            ),
+            PeriodEndsAt: trophygo.String(
+                "2026-09-17T09:00:00Z",
+            ),
+        },
+    }
+client.Admin.Subscriptions.Set(
+        context.TODO(),
+        request,
+    )
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `trophygo.SetSubscriptionsRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Admin.Subscriptions.Delete() -> *trophygo.DeleteSubscriptionsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete subscriptions by ID.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &admin.SubscriptionsDeleteRequest{
+        Ids: []*string{
+            trophygo.String(
+                "3c2b1a0f-9e8d-4c7b-a6f5-e4d3c2b1a0f9",
+            ),
+            trophygo.String(
+                "550e8400-e29b-41d4-a716-446655440001",
+            ),
+        },
+    }
+client.Admin.Subscriptions.Delete(
+        context.TODO(),
+        request,
+    )
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**ids:** `*string` — Subscription IDs to delete. Repeat the query param or provide a comma-separated list.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Admin Leaderboards
 <details><summary><code>client.Admin.Leaderboards.List() -> trophygo.ListLeaderboardsResponse</code></summary>
 <dl>
@@ -4704,7 +5369,7 @@ client.Admin.Streaks.Reset(
 <dl>
 <dd>
 
-Get branding, experimentation, and aggregation settings.
+Get branding, experimentation, aggregation and currency settings.
 </dd>
 </dl>
 </dd>
@@ -4746,7 +5411,7 @@ client.Admin.Settings.Get(
 <dl>
 <dd>
 
-Update branding, experimentation, and aggregation settings.
+Update branding, experimentation, aggregation and currency settings.
 </dd>
 </dl>
 </dd>
@@ -4785,6 +5450,7 @@ request := &admin.UpdateAdminSettingsRequest{
             ),
         },
         AggregationPeriod: trophygo.AdminAggregationPeriodWeekly.Ptr(),
+        Currency: trophygo.AdminCurrencyUsd.Ptr(),
     }
 client.Admin.Settings.Update(
         context.TODO(),
@@ -4822,6 +5488,14 @@ client.Admin.Settings.Update(
 <dd>
 
 **aggregationPeriod:** `*trophygo.AdminAggregationPeriod` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**currency:** `*trophygo.AdminCurrency` 
     
 </dd>
 </dl>

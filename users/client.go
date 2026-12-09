@@ -22,7 +22,7 @@ type Client struct {
 
 func NewClient(options *core.RequestOptions) *Client {
     if options.SdkVersion == "" {
-        options.SdkVersion = "1.32.0"
+        options.SdkVersion = "1.33.0"
     }
     return &Client{
         WithRawResponse: NewRawClient(options),
@@ -346,6 +346,29 @@ func (c *Client) UpdateGoal(
     opts ...option.RequestOption,
 ) (*trophygo.GoalResponse, error){
     response, err := c.WithRawResponse.UpdateGoal(
+        ctx,
+        id,
+        key,
+        request,
+        opts...,
+    )
+    if err != nil {
+        return nil, err
+    }
+    return response.Body, nil
+}
+
+// Mark an API activation objective as completed for a user.
+func (c *Client) CompleteObjective(
+    ctx context.Context,
+    // The user's ID in your database.
+    id string,
+    // The activation objective's key.
+    key string,
+    request *trophygo.CompleteObjectiveRequest,
+    opts ...option.RequestOption,
+) (*trophygo.ObjectiveCompletionResponse, error){
+    response, err := c.WithRawResponse.CompleteObjective(
         ctx,
         id,
         key,

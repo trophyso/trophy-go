@@ -1862,6 +1862,365 @@ func (a AdminAttributeType) Ptr() *AdminAttributeType {
 	return &a
 }
 
+// Your business's primary currency, as an ISO 4217 code. Plan prices and worths are in this currency.
+type AdminCurrency string
+
+const (
+	AdminCurrencyUsd AdminCurrency = "USD"
+	AdminCurrencyCad AdminCurrency = "CAD"
+	AdminCurrencyEur AdminCurrency = "EUR"
+	AdminCurrencyGbp AdminCurrency = "GBP"
+	AdminCurrencyAed AdminCurrency = "AED"
+	AdminCurrencyAfn AdminCurrency = "AFN"
+	AdminCurrencyAll AdminCurrency = "ALL"
+	AdminCurrencyAmd AdminCurrency = "AMD"
+	AdminCurrencyArs AdminCurrency = "ARS"
+	AdminCurrencyAud AdminCurrency = "AUD"
+	AdminCurrencyAzn AdminCurrency = "AZN"
+	AdminCurrencyBam AdminCurrency = "BAM"
+	AdminCurrencyBdt AdminCurrency = "BDT"
+	AdminCurrencyBgn AdminCurrency = "BGN"
+	AdminCurrencyBhd AdminCurrency = "BHD"
+	AdminCurrencyBif AdminCurrency = "BIF"
+	AdminCurrencyBnd AdminCurrency = "BND"
+	AdminCurrencyBob AdminCurrency = "BOB"
+	AdminCurrencyBrl AdminCurrency = "BRL"
+	AdminCurrencyBwp AdminCurrency = "BWP"
+	AdminCurrencyByn AdminCurrency = "BYN"
+	AdminCurrencyBzd AdminCurrency = "BZD"
+	AdminCurrencyCdf AdminCurrency = "CDF"
+	AdminCurrencyChf AdminCurrency = "CHF"
+	AdminCurrencyClp AdminCurrency = "CLP"
+	AdminCurrencyCny AdminCurrency = "CNY"
+	AdminCurrencyCop AdminCurrency = "COP"
+	AdminCurrencyCrc AdminCurrency = "CRC"
+	AdminCurrencyCve AdminCurrency = "CVE"
+	AdminCurrencyCzk AdminCurrency = "CZK"
+	AdminCurrencyDjf AdminCurrency = "DJF"
+	AdminCurrencyDkk AdminCurrency = "DKK"
+	AdminCurrencyDop AdminCurrency = "DOP"
+	AdminCurrencyDzd AdminCurrency = "DZD"
+	AdminCurrencyEgp AdminCurrency = "EGP"
+	AdminCurrencyErn AdminCurrency = "ERN"
+	AdminCurrencyEtb AdminCurrency = "ETB"
+	AdminCurrencyGel AdminCurrency = "GEL"
+	AdminCurrencyGhs AdminCurrency = "GHS"
+	AdminCurrencyGnf AdminCurrency = "GNF"
+	AdminCurrencyGtq AdminCurrency = "GTQ"
+	AdminCurrencyHkd AdminCurrency = "HKD"
+	AdminCurrencyHnl AdminCurrency = "HNL"
+	AdminCurrencyHrk AdminCurrency = "HRK"
+	AdminCurrencyHuf AdminCurrency = "HUF"
+	AdminCurrencyIdr AdminCurrency = "IDR"
+	AdminCurrencyIls AdminCurrency = "ILS"
+	AdminCurrencyInr AdminCurrency = "INR"
+	AdminCurrencyIqd AdminCurrency = "IQD"
+	AdminCurrencyIrr AdminCurrency = "IRR"
+	AdminCurrencyIsk AdminCurrency = "ISK"
+	AdminCurrencyJmd AdminCurrency = "JMD"
+	AdminCurrencyJod AdminCurrency = "JOD"
+	AdminCurrencyJpy AdminCurrency = "JPY"
+	AdminCurrencyKes AdminCurrency = "KES"
+	AdminCurrencyKhr AdminCurrency = "KHR"
+	AdminCurrencyKmf AdminCurrency = "KMF"
+	AdminCurrencyKrw AdminCurrency = "KRW"
+	AdminCurrencyKwd AdminCurrency = "KWD"
+	AdminCurrencyKzt AdminCurrency = "KZT"
+	AdminCurrencyLbp AdminCurrency = "LBP"
+	AdminCurrencyLkr AdminCurrency = "LKR"
+	AdminCurrencyLyd AdminCurrency = "LYD"
+	AdminCurrencyMad AdminCurrency = "MAD"
+	AdminCurrencyMdl AdminCurrency = "MDL"
+	AdminCurrencyMga AdminCurrency = "MGA"
+	AdminCurrencyMkd AdminCurrency = "MKD"
+	AdminCurrencyMmk AdminCurrency = "MMK"
+	AdminCurrencyMop AdminCurrency = "MOP"
+	AdminCurrencyMur AdminCurrency = "MUR"
+	AdminCurrencyMxn AdminCurrency = "MXN"
+	AdminCurrencyMyr AdminCurrency = "MYR"
+	AdminCurrencyMzn AdminCurrency = "MZN"
+	AdminCurrencyNad AdminCurrency = "NAD"
+	AdminCurrencyNgn AdminCurrency = "NGN"
+	AdminCurrencyNio AdminCurrency = "NIO"
+	AdminCurrencyNok AdminCurrency = "NOK"
+	AdminCurrencyNpr AdminCurrency = "NPR"
+	AdminCurrencyNzd AdminCurrency = "NZD"
+	AdminCurrencyOmr AdminCurrency = "OMR"
+	AdminCurrencyPab AdminCurrency = "PAB"
+	AdminCurrencyPen AdminCurrency = "PEN"
+	AdminCurrencyPhp AdminCurrency = "PHP"
+	AdminCurrencyPkr AdminCurrency = "PKR"
+	AdminCurrencyPln AdminCurrency = "PLN"
+	AdminCurrencyPyg AdminCurrency = "PYG"
+	AdminCurrencyQar AdminCurrency = "QAR"
+	AdminCurrencyRon AdminCurrency = "RON"
+	AdminCurrencyRsd AdminCurrency = "RSD"
+	AdminCurrencyRub AdminCurrency = "RUB"
+	AdminCurrencyRwf AdminCurrency = "RWF"
+	AdminCurrencySar AdminCurrency = "SAR"
+	AdminCurrencySdg AdminCurrency = "SDG"
+	AdminCurrencySek AdminCurrency = "SEK"
+	AdminCurrencySgd AdminCurrency = "SGD"
+	AdminCurrencySos AdminCurrency = "SOS"
+	AdminCurrencySyp AdminCurrency = "SYP"
+	AdminCurrencyThb AdminCurrency = "THB"
+	AdminCurrencyTnd AdminCurrency = "TND"
+	AdminCurrencyTop AdminCurrency = "TOP"
+	AdminCurrencyTry AdminCurrency = "TRY"
+	AdminCurrencyTtd AdminCurrency = "TTD"
+	AdminCurrencyTwd AdminCurrency = "TWD"
+	AdminCurrencyTzs AdminCurrency = "TZS"
+	AdminCurrencyUah AdminCurrency = "UAH"
+	AdminCurrencyUgx AdminCurrency = "UGX"
+	AdminCurrencyUyu AdminCurrency = "UYU"
+	AdminCurrencyUzs AdminCurrency = "UZS"
+	AdminCurrencyVnd AdminCurrency = "VND"
+	AdminCurrencyXaf AdminCurrency = "XAF"
+	AdminCurrencyXof AdminCurrency = "XOF"
+	AdminCurrencyYer AdminCurrency = "YER"
+	AdminCurrencyZar AdminCurrency = "ZAR"
+	AdminCurrencyZwl AdminCurrency = "ZWL"
+)
+
+func NewAdminCurrencyFromString(s string) (AdminCurrency, error) {
+	switch s {
+	case "USD":
+		return AdminCurrencyUsd, nil
+	case "CAD":
+		return AdminCurrencyCad, nil
+	case "EUR":
+		return AdminCurrencyEur, nil
+	case "GBP":
+		return AdminCurrencyGbp, nil
+	case "AED":
+		return AdminCurrencyAed, nil
+	case "AFN":
+		return AdminCurrencyAfn, nil
+	case "ALL":
+		return AdminCurrencyAll, nil
+	case "AMD":
+		return AdminCurrencyAmd, nil
+	case "ARS":
+		return AdminCurrencyArs, nil
+	case "AUD":
+		return AdminCurrencyAud, nil
+	case "AZN":
+		return AdminCurrencyAzn, nil
+	case "BAM":
+		return AdminCurrencyBam, nil
+	case "BDT":
+		return AdminCurrencyBdt, nil
+	case "BGN":
+		return AdminCurrencyBgn, nil
+	case "BHD":
+		return AdminCurrencyBhd, nil
+	case "BIF":
+		return AdminCurrencyBif, nil
+	case "BND":
+		return AdminCurrencyBnd, nil
+	case "BOB":
+		return AdminCurrencyBob, nil
+	case "BRL":
+		return AdminCurrencyBrl, nil
+	case "BWP":
+		return AdminCurrencyBwp, nil
+	case "BYN":
+		return AdminCurrencyByn, nil
+	case "BZD":
+		return AdminCurrencyBzd, nil
+	case "CDF":
+		return AdminCurrencyCdf, nil
+	case "CHF":
+		return AdminCurrencyChf, nil
+	case "CLP":
+		return AdminCurrencyClp, nil
+	case "CNY":
+		return AdminCurrencyCny, nil
+	case "COP":
+		return AdminCurrencyCop, nil
+	case "CRC":
+		return AdminCurrencyCrc, nil
+	case "CVE":
+		return AdminCurrencyCve, nil
+	case "CZK":
+		return AdminCurrencyCzk, nil
+	case "DJF":
+		return AdminCurrencyDjf, nil
+	case "DKK":
+		return AdminCurrencyDkk, nil
+	case "DOP":
+		return AdminCurrencyDop, nil
+	case "DZD":
+		return AdminCurrencyDzd, nil
+	case "EGP":
+		return AdminCurrencyEgp, nil
+	case "ERN":
+		return AdminCurrencyErn, nil
+	case "ETB":
+		return AdminCurrencyEtb, nil
+	case "GEL":
+		return AdminCurrencyGel, nil
+	case "GHS":
+		return AdminCurrencyGhs, nil
+	case "GNF":
+		return AdminCurrencyGnf, nil
+	case "GTQ":
+		return AdminCurrencyGtq, nil
+	case "HKD":
+		return AdminCurrencyHkd, nil
+	case "HNL":
+		return AdminCurrencyHnl, nil
+	case "HRK":
+		return AdminCurrencyHrk, nil
+	case "HUF":
+		return AdminCurrencyHuf, nil
+	case "IDR":
+		return AdminCurrencyIdr, nil
+	case "ILS":
+		return AdminCurrencyIls, nil
+	case "INR":
+		return AdminCurrencyInr, nil
+	case "IQD":
+		return AdminCurrencyIqd, nil
+	case "IRR":
+		return AdminCurrencyIrr, nil
+	case "ISK":
+		return AdminCurrencyIsk, nil
+	case "JMD":
+		return AdminCurrencyJmd, nil
+	case "JOD":
+		return AdminCurrencyJod, nil
+	case "JPY":
+		return AdminCurrencyJpy, nil
+	case "KES":
+		return AdminCurrencyKes, nil
+	case "KHR":
+		return AdminCurrencyKhr, nil
+	case "KMF":
+		return AdminCurrencyKmf, nil
+	case "KRW":
+		return AdminCurrencyKrw, nil
+	case "KWD":
+		return AdminCurrencyKwd, nil
+	case "KZT":
+		return AdminCurrencyKzt, nil
+	case "LBP":
+		return AdminCurrencyLbp, nil
+	case "LKR":
+		return AdminCurrencyLkr, nil
+	case "LYD":
+		return AdminCurrencyLyd, nil
+	case "MAD":
+		return AdminCurrencyMad, nil
+	case "MDL":
+		return AdminCurrencyMdl, nil
+	case "MGA":
+		return AdminCurrencyMga, nil
+	case "MKD":
+		return AdminCurrencyMkd, nil
+	case "MMK":
+		return AdminCurrencyMmk, nil
+	case "MOP":
+		return AdminCurrencyMop, nil
+	case "MUR":
+		return AdminCurrencyMur, nil
+	case "MXN":
+		return AdminCurrencyMxn, nil
+	case "MYR":
+		return AdminCurrencyMyr, nil
+	case "MZN":
+		return AdminCurrencyMzn, nil
+	case "NAD":
+		return AdminCurrencyNad, nil
+	case "NGN":
+		return AdminCurrencyNgn, nil
+	case "NIO":
+		return AdminCurrencyNio, nil
+	case "NOK":
+		return AdminCurrencyNok, nil
+	case "NPR":
+		return AdminCurrencyNpr, nil
+	case "NZD":
+		return AdminCurrencyNzd, nil
+	case "OMR":
+		return AdminCurrencyOmr, nil
+	case "PAB":
+		return AdminCurrencyPab, nil
+	case "PEN":
+		return AdminCurrencyPen, nil
+	case "PHP":
+		return AdminCurrencyPhp, nil
+	case "PKR":
+		return AdminCurrencyPkr, nil
+	case "PLN":
+		return AdminCurrencyPln, nil
+	case "PYG":
+		return AdminCurrencyPyg, nil
+	case "QAR":
+		return AdminCurrencyQar, nil
+	case "RON":
+		return AdminCurrencyRon, nil
+	case "RSD":
+		return AdminCurrencyRsd, nil
+	case "RUB":
+		return AdminCurrencyRub, nil
+	case "RWF":
+		return AdminCurrencyRwf, nil
+	case "SAR":
+		return AdminCurrencySar, nil
+	case "SDG":
+		return AdminCurrencySdg, nil
+	case "SEK":
+		return AdminCurrencySek, nil
+	case "SGD":
+		return AdminCurrencySgd, nil
+	case "SOS":
+		return AdminCurrencySos, nil
+	case "SYP":
+		return AdminCurrencySyp, nil
+	case "THB":
+		return AdminCurrencyThb, nil
+	case "TND":
+		return AdminCurrencyTnd, nil
+	case "TOP":
+		return AdminCurrencyTop, nil
+	case "TRY":
+		return AdminCurrencyTry, nil
+	case "TTD":
+		return AdminCurrencyTtd, nil
+	case "TWD":
+		return AdminCurrencyTwd, nil
+	case "TZS":
+		return AdminCurrencyTzs, nil
+	case "UAH":
+		return AdminCurrencyUah, nil
+	case "UGX":
+		return AdminCurrencyUgx, nil
+	case "UYU":
+		return AdminCurrencyUyu, nil
+	case "UZS":
+		return AdminCurrencyUzs, nil
+	case "VND":
+		return AdminCurrencyVnd, nil
+	case "XAF":
+		return AdminCurrencyXaf, nil
+	case "XOF":
+		return AdminCurrencyXof, nil
+	case "YER":
+		return AdminCurrencyYer, nil
+	case "ZAR":
+		return AdminCurrencyZar, nil
+	case "ZWL":
+		return AdminCurrencyZwl, nil
+	}
+	var t AdminCurrency
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (a AdminCurrency) Ptr() *AdminCurrency {
+	return &a
+}
+
 // An active environment in the organisation.
 var (
 	adminEnvironmentFieldName     = big.NewInt(1 << 0)
@@ -2844,6 +3203,223 @@ func (a *AdminLeaderboardUserAttributesItem) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", a)
+}
+
+// A plan. Amounts are in your settings' `currency`.
+var (
+	adminPlanFieldId            = big.NewInt(1 << 0)
+	adminPlanFieldKey           = big.NewInt(1 << 1)
+	adminPlanFieldName          = big.NewInt(1 << 2)
+	adminPlanFieldPrice         = big.NewInt(1 << 3)
+	adminPlanFieldInterval      = big.NewInt(1 << 4)
+	adminPlanFieldIntervalCount = big.NewInt(1 << 5)
+	adminPlanFieldWorth         = big.NewInt(1 << 6)
+)
+
+type AdminPlan struct {
+	// The plan's ID.
+	Id string `json:"id" url:"id"`
+	// The plan's key.
+	Key string `json:"key" url:"key"`
+	// The plan's name.
+	Name string `json:"name" url:"name"`
+	// The price per billing period, or the one-time price of a lifetime plan.
+	Price *float64 `json:"price,omitempty" url:"price,omitempty"`
+	// How often the plan renews; `null` for a lifetime plan.
+	Interval *AdminPlanInterval `json:"interval,omitempty" url:"interval,omitempty"`
+	// How many intervals make one billing period; `null` for a lifetime plan.
+	IntervalCount *int `json:"intervalCount,omitempty" url:"intervalCount,omitempty"`
+	// What a subscriber to the plan is worth to you, like their lifetime value (LTV).
+	Worth float64 `json:"worth" url:"worth"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (a *AdminPlan) GetId() string {
+	if a == nil {
+		return ""
+	}
+	return a.Id
+}
+
+func (a *AdminPlan) GetKey() string {
+	if a == nil {
+		return ""
+	}
+	return a.Key
+}
+
+func (a *AdminPlan) GetName() string {
+	if a == nil {
+		return ""
+	}
+	return a.Name
+}
+
+func (a *AdminPlan) GetPrice() *float64 {
+	if a == nil {
+		return nil
+	}
+	return a.Price
+}
+
+func (a *AdminPlan) GetInterval() *AdminPlanInterval {
+	if a == nil {
+		return nil
+	}
+	return a.Interval
+}
+
+func (a *AdminPlan) GetIntervalCount() *int {
+	if a == nil {
+		return nil
+	}
+	return a.IntervalCount
+}
+
+func (a *AdminPlan) GetWorth() float64 {
+	if a == nil {
+		return 0
+	}
+	return a.Worth
+}
+
+func (a *AdminPlan) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
+	return a.extraProperties
+}
+
+func (a *AdminPlan) require(field *big.Int) {
+	if a.explicitFields == nil {
+		a.explicitFields = big.NewInt(0)
+	}
+	a.explicitFields.Or(a.explicitFields, field)
+}
+
+// SetId sets the Id field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdminPlan) SetId(id string) {
+	a.Id = id
+	a.require(adminPlanFieldId)
+}
+
+// SetKey sets the Key field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdminPlan) SetKey(key string) {
+	a.Key = key
+	a.require(adminPlanFieldKey)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdminPlan) SetName(name string) {
+	a.Name = name
+	a.require(adminPlanFieldName)
+}
+
+// SetPrice sets the Price field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdminPlan) SetPrice(price *float64) {
+	a.Price = price
+	a.require(adminPlanFieldPrice)
+}
+
+// SetInterval sets the Interval field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdminPlan) SetInterval(interval *AdminPlanInterval) {
+	a.Interval = interval
+	a.require(adminPlanFieldInterval)
+}
+
+// SetIntervalCount sets the IntervalCount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdminPlan) SetIntervalCount(intervalCount *int) {
+	a.IntervalCount = intervalCount
+	a.require(adminPlanFieldIntervalCount)
+}
+
+// SetWorth sets the Worth field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdminPlan) SetWorth(worth float64) {
+	a.Worth = worth
+	a.require(adminPlanFieldWorth)
+}
+
+func (a *AdminPlan) UnmarshalJSON(data []byte) error {
+	type unmarshaler AdminPlan
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*a = AdminPlan(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *a)
+	if err != nil {
+		return err
+	}
+	a.extraProperties = extraProperties
+	a.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (a *AdminPlan) MarshalJSON() ([]byte, error) {
+	type embed AdminPlan
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*a),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (a *AdminPlan) String() string {
+	if a == nil {
+		return "<nil>"
+	}
+	if len(a.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(a); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", a)
+}
+
+// The unit of a plan's billing period.
+type AdminPlanInterval string
+
+const (
+	AdminPlanIntervalDay   AdminPlanInterval = "day"
+	AdminPlanIntervalWeek  AdminPlanInterval = "week"
+	AdminPlanIntervalMonth AdminPlanInterval = "month"
+	AdminPlanIntervalYear  AdminPlanInterval = "year"
+)
+
+func NewAdminPlanIntervalFromString(s string) (AdminPlanInterval, error) {
+	switch s {
+	case "day":
+		return AdminPlanIntervalDay, nil
+	case "week":
+		return AdminPlanIntervalWeek, nil
+	case "month":
+		return AdminPlanIntervalMonth, nil
+	case "year":
+		return AdminPlanIntervalYear, nil
+	}
+	var t AdminPlanInterval
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (a AdminPlanInterval) Ptr() *AdminPlanInterval {
+	return &a
 }
 
 // A points boost as returned from admin endpoints.
@@ -5234,17 +5810,19 @@ func (a *AdminRewardUserAttributesItem) String() string {
 	return fmt.Sprintf("%#v", a)
 }
 
-// The organization's branding, experimentation, and aggregation settings.
+// The organization's branding, experimentation, aggregation and currency settings.
 var (
 	adminSettingsFieldBranding          = big.NewInt(1 << 0)
 	adminSettingsFieldExperimentation   = big.NewInt(1 << 1)
 	adminSettingsFieldAggregationPeriod = big.NewInt(1 << 2)
+	adminSettingsFieldCurrency          = big.NewInt(1 << 3)
 )
 
 type AdminSettings struct {
 	Branding          *AdminSettingsBranding        `json:"branding" url:"branding"`
 	Experimentation   *AdminSettingsExperimentation `json:"experimentation" url:"experimentation"`
 	AggregationPeriod AdminAggregationPeriod        `json:"aggregationPeriod" url:"aggregationPeriod"`
+	Currency          AdminCurrency                 `json:"currency" url:"currency"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -5272,6 +5850,13 @@ func (a *AdminSettings) GetAggregationPeriod() AdminAggregationPeriod {
 		return ""
 	}
 	return a.AggregationPeriod
+}
+
+func (a *AdminSettings) GetCurrency() AdminCurrency {
+	if a == nil {
+		return ""
+	}
+	return a.Currency
 }
 
 func (a *AdminSettings) GetExtraProperties() map[string]interface{} {
@@ -5307,6 +5892,13 @@ func (a *AdminSettings) SetExperimentation(experimentation *AdminSettingsExperim
 func (a *AdminSettings) SetAggregationPeriod(aggregationPeriod AdminAggregationPeriod) {
 	a.AggregationPeriod = aggregationPeriod
 	a.require(adminSettingsFieldAggregationPeriod)
+}
+
+// SetCurrency sets the Currency field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdminSettings) SetCurrency(currency AdminCurrency) {
+	a.Currency = currency
+	a.require(adminSettingsFieldCurrency)
 }
 
 func (a *AdminSettings) UnmarshalJSON(data []byte) error {
@@ -6017,6 +6609,422 @@ func NewAdminStreakPauseStatusFromString(s string) (AdminStreakPauseStatus, erro
 }
 
 func (a AdminStreakPauseStatus) Ptr() *AdminStreakPauseStatus {
+	return &a
+}
+
+// A user's subscription to one of your plans.
+var (
+	adminSubscriptionFieldId            = big.NewInt(1 << 0)
+	adminSubscriptionFieldUserId        = big.NewInt(1 << 1)
+	adminSubscriptionFieldKey           = big.NewInt(1 << 2)
+	adminSubscriptionFieldPlan          = big.NewInt(1 << 3)
+	adminSubscriptionFieldProduct       = big.NewInt(1 << 4)
+	adminSubscriptionFieldStatus        = big.NewInt(1 << 5)
+	adminSubscriptionFieldWillRenew     = big.NewInt(1 << 6)
+	adminSubscriptionFieldInterval      = big.NewInt(1 << 7)
+	adminSubscriptionFieldIntervalCount = big.NewInt(1 << 8)
+	adminSubscriptionFieldPrice         = big.NewInt(1 << 9)
+	adminSubscriptionFieldCurrency      = big.NewInt(1 << 10)
+	adminSubscriptionFieldStartedAt     = big.NewInt(1 << 11)
+	adminSubscriptionFieldTrialEndsAt   = big.NewInt(1 << 12)
+	adminSubscriptionFieldPeriodEndsAt  = big.NewInt(1 << 13)
+	adminSubscriptionFieldEndedAt       = big.NewInt(1 << 14)
+	adminSubscriptionFieldCreated       = big.NewInt(1 << 15)
+	adminSubscriptionFieldUpdated       = big.NewInt(1 << 16)
+)
+
+type AdminSubscription struct {
+	// The subscription's ID.
+	Id string `json:"id" url:"id"`
+	// The user's ID in your database.
+	UserId string `json:"userId" url:"userId"`
+	// The subscription's key, unique per user.
+	Key string `json:"key" url:"key"`
+	// The plan's key, or `null` if the plan was deleted.
+	Plan *string `json:"plan,omitempty" url:"plan,omitempty"`
+	// The product ID, usually from your billing provider.
+	Product *string                 `json:"product,omitempty" url:"product,omitempty"`
+	Status  AdminSubscriptionStatus `json:"status" url:"status"`
+	// Whether the subscription will renew at the end of the billing period.
+	WillRenew bool `json:"willRenew" url:"willRenew"`
+	// How often the subscription renews; `null` for lifetime.
+	Interval *AdminPlanInterval `json:"interval,omitempty" url:"interval,omitempty"`
+	// How many intervals make one billing period; `null` for lifetime.
+	IntervalCount *int `json:"intervalCount,omitempty" url:"intervalCount,omitempty"`
+	// The price per billing period, in `currency`.
+	Price *float64 `json:"price,omitempty" url:"price,omitempty"`
+	// The currency of `price`, as an ISO 4217 code.
+	Currency *string `json:"currency,omitempty" url:"currency,omitempty"`
+	// When the subscription started.
+	StartedAt time.Time `json:"startedAt" url:"startedAt"`
+	// When the trial ends.
+	TrialEndsAt *time.Time `json:"trialEndsAt,omitempty" url:"trialEndsAt,omitempty"`
+	// When the current billing period ends.
+	PeriodEndsAt *time.Time `json:"periodEndsAt,omitempty" url:"periodEndsAt,omitempty"`
+	// When the subscription ended. Only set for expired subscriptions.
+	EndedAt *time.Time `json:"endedAt,omitempty" url:"endedAt,omitempty"`
+	// When the subscription was created.
+	Created time.Time `json:"created" url:"created"`
+	// When the subscription was last changed.
+	Updated time.Time `json:"updated" url:"updated"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (a *AdminSubscription) GetId() string {
+	if a == nil {
+		return ""
+	}
+	return a.Id
+}
+
+func (a *AdminSubscription) GetUserId() string {
+	if a == nil {
+		return ""
+	}
+	return a.UserId
+}
+
+func (a *AdminSubscription) GetKey() string {
+	if a == nil {
+		return ""
+	}
+	return a.Key
+}
+
+func (a *AdminSubscription) GetPlan() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Plan
+}
+
+func (a *AdminSubscription) GetProduct() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Product
+}
+
+func (a *AdminSubscription) GetStatus() AdminSubscriptionStatus {
+	if a == nil {
+		return ""
+	}
+	return a.Status
+}
+
+func (a *AdminSubscription) GetWillRenew() bool {
+	if a == nil {
+		return false
+	}
+	return a.WillRenew
+}
+
+func (a *AdminSubscription) GetInterval() *AdminPlanInterval {
+	if a == nil {
+		return nil
+	}
+	return a.Interval
+}
+
+func (a *AdminSubscription) GetIntervalCount() *int {
+	if a == nil {
+		return nil
+	}
+	return a.IntervalCount
+}
+
+func (a *AdminSubscription) GetPrice() *float64 {
+	if a == nil {
+		return nil
+	}
+	return a.Price
+}
+
+func (a *AdminSubscription) GetCurrency() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Currency
+}
+
+func (a *AdminSubscription) GetStartedAt() time.Time {
+	if a == nil {
+		return time.Time{}
+	}
+	return a.StartedAt
+}
+
+func (a *AdminSubscription) GetTrialEndsAt() *time.Time {
+	if a == nil {
+		return nil
+	}
+	return a.TrialEndsAt
+}
+
+func (a *AdminSubscription) GetPeriodEndsAt() *time.Time {
+	if a == nil {
+		return nil
+	}
+	return a.PeriodEndsAt
+}
+
+func (a *AdminSubscription) GetEndedAt() *time.Time {
+	if a == nil {
+		return nil
+	}
+	return a.EndedAt
+}
+
+func (a *AdminSubscription) GetCreated() time.Time {
+	if a == nil {
+		return time.Time{}
+	}
+	return a.Created
+}
+
+func (a *AdminSubscription) GetUpdated() time.Time {
+	if a == nil {
+		return time.Time{}
+	}
+	return a.Updated
+}
+
+func (a *AdminSubscription) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
+	return a.extraProperties
+}
+
+func (a *AdminSubscription) require(field *big.Int) {
+	if a.explicitFields == nil {
+		a.explicitFields = big.NewInt(0)
+	}
+	a.explicitFields.Or(a.explicitFields, field)
+}
+
+// SetId sets the Id field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdminSubscription) SetId(id string) {
+	a.Id = id
+	a.require(adminSubscriptionFieldId)
+}
+
+// SetUserId sets the UserId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdminSubscription) SetUserId(userId string) {
+	a.UserId = userId
+	a.require(adminSubscriptionFieldUserId)
+}
+
+// SetKey sets the Key field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdminSubscription) SetKey(key string) {
+	a.Key = key
+	a.require(adminSubscriptionFieldKey)
+}
+
+// SetPlan sets the Plan field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdminSubscription) SetPlan(plan *string) {
+	a.Plan = plan
+	a.require(adminSubscriptionFieldPlan)
+}
+
+// SetProduct sets the Product field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdminSubscription) SetProduct(product *string) {
+	a.Product = product
+	a.require(adminSubscriptionFieldProduct)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdminSubscription) SetStatus(status AdminSubscriptionStatus) {
+	a.Status = status
+	a.require(adminSubscriptionFieldStatus)
+}
+
+// SetWillRenew sets the WillRenew field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdminSubscription) SetWillRenew(willRenew bool) {
+	a.WillRenew = willRenew
+	a.require(adminSubscriptionFieldWillRenew)
+}
+
+// SetInterval sets the Interval field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdminSubscription) SetInterval(interval *AdminPlanInterval) {
+	a.Interval = interval
+	a.require(adminSubscriptionFieldInterval)
+}
+
+// SetIntervalCount sets the IntervalCount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdminSubscription) SetIntervalCount(intervalCount *int) {
+	a.IntervalCount = intervalCount
+	a.require(adminSubscriptionFieldIntervalCount)
+}
+
+// SetPrice sets the Price field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdminSubscription) SetPrice(price *float64) {
+	a.Price = price
+	a.require(adminSubscriptionFieldPrice)
+}
+
+// SetCurrency sets the Currency field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdminSubscription) SetCurrency(currency *string) {
+	a.Currency = currency
+	a.require(adminSubscriptionFieldCurrency)
+}
+
+// SetStartedAt sets the StartedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdminSubscription) SetStartedAt(startedAt time.Time) {
+	a.StartedAt = startedAt
+	a.require(adminSubscriptionFieldStartedAt)
+}
+
+// SetTrialEndsAt sets the TrialEndsAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdminSubscription) SetTrialEndsAt(trialEndsAt *time.Time) {
+	a.TrialEndsAt = trialEndsAt
+	a.require(adminSubscriptionFieldTrialEndsAt)
+}
+
+// SetPeriodEndsAt sets the PeriodEndsAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdminSubscription) SetPeriodEndsAt(periodEndsAt *time.Time) {
+	a.PeriodEndsAt = periodEndsAt
+	a.require(adminSubscriptionFieldPeriodEndsAt)
+}
+
+// SetEndedAt sets the EndedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdminSubscription) SetEndedAt(endedAt *time.Time) {
+	a.EndedAt = endedAt
+	a.require(adminSubscriptionFieldEndedAt)
+}
+
+// SetCreated sets the Created field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdminSubscription) SetCreated(created time.Time) {
+	a.Created = created
+	a.require(adminSubscriptionFieldCreated)
+}
+
+// SetUpdated sets the Updated field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdminSubscription) SetUpdated(updated time.Time) {
+	a.Updated = updated
+	a.require(adminSubscriptionFieldUpdated)
+}
+
+func (a *AdminSubscription) UnmarshalJSON(data []byte) error {
+	type embed AdminSubscription
+	var unmarshaler = struct {
+		embed
+		StartedAt    *internal.DateTime `json:"startedAt"`
+		TrialEndsAt  *internal.DateTime `json:"trialEndsAt,omitempty"`
+		PeriodEndsAt *internal.DateTime `json:"periodEndsAt,omitempty"`
+		EndedAt      *internal.DateTime `json:"endedAt,omitempty"`
+		Created      *internal.DateTime `json:"created"`
+		Updated      *internal.DateTime `json:"updated"`
+	}{
+		embed: embed(*a),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*a = AdminSubscription(unmarshaler.embed)
+	a.StartedAt = unmarshaler.StartedAt.Time()
+	a.TrialEndsAt = unmarshaler.TrialEndsAt.TimePtr()
+	a.PeriodEndsAt = unmarshaler.PeriodEndsAt.TimePtr()
+	a.EndedAt = unmarshaler.EndedAt.TimePtr()
+	a.Created = unmarshaler.Created.Time()
+	a.Updated = unmarshaler.Updated.Time()
+	extraProperties, err := internal.ExtractExtraProperties(data, *a)
+	if err != nil {
+		return err
+	}
+	a.extraProperties = extraProperties
+	a.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (a *AdminSubscription) MarshalJSON() ([]byte, error) {
+	type embed AdminSubscription
+	var marshaler = struct {
+		embed
+		StartedAt    *internal.DateTime `json:"startedAt"`
+		TrialEndsAt  *internal.DateTime `json:"trialEndsAt,omitempty"`
+		PeriodEndsAt *internal.DateTime `json:"periodEndsAt,omitempty"`
+		EndedAt      *internal.DateTime `json:"endedAt,omitempty"`
+		Created      *internal.DateTime `json:"created"`
+		Updated      *internal.DateTime `json:"updated"`
+	}{
+		embed:        embed(*a),
+		StartedAt:    internal.NewDateTime(a.StartedAt),
+		TrialEndsAt:  internal.NewOptionalDateTime(a.TrialEndsAt),
+		PeriodEndsAt: internal.NewOptionalDateTime(a.PeriodEndsAt),
+		EndedAt:      internal.NewOptionalDateTime(a.EndedAt),
+		Created:      internal.NewDateTime(a.Created),
+		Updated:      internal.NewDateTime(a.Updated),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (a *AdminSubscription) String() string {
+	if a == nil {
+		return "<nil>"
+	}
+	if len(a.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(a); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", a)
+}
+
+type AdminSubscriptionStatus string
+
+const (
+	AdminSubscriptionStatusTrialing AdminSubscriptionStatus = "trialing"
+	AdminSubscriptionStatusActive   AdminSubscriptionStatus = "active"
+	AdminSubscriptionStatusPastDue  AdminSubscriptionStatus = "past_due"
+	AdminSubscriptionStatusPaused   AdminSubscriptionStatus = "paused"
+	AdminSubscriptionStatusExpired  AdminSubscriptionStatus = "expired"
+)
+
+func NewAdminSubscriptionStatusFromString(s string) (AdminSubscriptionStatus, error) {
+	switch s {
+	case "trialing":
+		return AdminSubscriptionStatusTrialing, nil
+	case "active":
+		return AdminSubscriptionStatusActive, nil
+	case "past_due":
+		return AdminSubscriptionStatusPastDue, nil
+	case "paused":
+		return AdminSubscriptionStatusPaused, nil
+	case "expired":
+		return AdminSubscriptionStatusExpired, nil
+	}
+	var t AdminSubscriptionStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (a AdminSubscriptionStatus) Ptr() *AdminSubscriptionStatus {
 	return &a
 }
 
@@ -8953,6 +9961,283 @@ func (c *CreateMetricsResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (c *CreateMetricsResponse) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+// A plan to create. Amounts are in your settings' `currency`.
+var (
+	createPlanRequestItemFieldKey           = big.NewInt(1 << 0)
+	createPlanRequestItemFieldName          = big.NewInt(1 << 1)
+	createPlanRequestItemFieldPrice         = big.NewInt(1 << 2)
+	createPlanRequestItemFieldInterval      = big.NewInt(1 << 3)
+	createPlanRequestItemFieldIntervalCount = big.NewInt(1 << 4)
+	createPlanRequestItemFieldWorth         = big.NewInt(1 << 5)
+)
+
+type CreatePlanRequestItem struct {
+	// A unique key for the plan, used when setting subscriptions. 1–100 letters, numbers, hyphens or underscores, except `plural` and `singular`. Can't be changed.
+	Key string `json:"key" url:"key"`
+	// The plan name.
+	Name string `json:"name" url:"name"`
+	// The price per billing period, or the one-time price of a lifetime plan.
+	Price *float64 `json:"price,omitempty" url:"price,omitempty"`
+	// How often the plan renews. Leave out, or set to `null`, for a lifetime plan.
+	Interval *AdminPlanInterval `json:"interval,omitempty" url:"interval,omitempty"`
+	// How many intervals make one billing period, like 3 with `interval: month` for a quarterly plan. Defaults to 1. Needs an `interval`.
+	IntervalCount *int `json:"intervalCount,omitempty" url:"intervalCount,omitempty"`
+	// What a subscriber to the plan is worth to you, like their lifetime value (LTV).
+	Worth float64 `json:"worth" url:"worth"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CreatePlanRequestItem) GetKey() string {
+	if c == nil {
+		return ""
+	}
+	return c.Key
+}
+
+func (c *CreatePlanRequestItem) GetName() string {
+	if c == nil {
+		return ""
+	}
+	return c.Name
+}
+
+func (c *CreatePlanRequestItem) GetPrice() *float64 {
+	if c == nil {
+		return nil
+	}
+	return c.Price
+}
+
+func (c *CreatePlanRequestItem) GetInterval() *AdminPlanInterval {
+	if c == nil {
+		return nil
+	}
+	return c.Interval
+}
+
+func (c *CreatePlanRequestItem) GetIntervalCount() *int {
+	if c == nil {
+		return nil
+	}
+	return c.IntervalCount
+}
+
+func (c *CreatePlanRequestItem) GetWorth() float64 {
+	if c == nil {
+		return 0
+	}
+	return c.Worth
+}
+
+func (c *CreatePlanRequestItem) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CreatePlanRequestItem) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetKey sets the Key field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreatePlanRequestItem) SetKey(key string) {
+	c.Key = key
+	c.require(createPlanRequestItemFieldKey)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreatePlanRequestItem) SetName(name string) {
+	c.Name = name
+	c.require(createPlanRequestItemFieldName)
+}
+
+// SetPrice sets the Price field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreatePlanRequestItem) SetPrice(price *float64) {
+	c.Price = price
+	c.require(createPlanRequestItemFieldPrice)
+}
+
+// SetInterval sets the Interval field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreatePlanRequestItem) SetInterval(interval *AdminPlanInterval) {
+	c.Interval = interval
+	c.require(createPlanRequestItemFieldInterval)
+}
+
+// SetIntervalCount sets the IntervalCount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreatePlanRequestItem) SetIntervalCount(intervalCount *int) {
+	c.IntervalCount = intervalCount
+	c.require(createPlanRequestItemFieldIntervalCount)
+}
+
+// SetWorth sets the Worth field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreatePlanRequestItem) SetWorth(worth float64) {
+	c.Worth = worth
+	c.require(createPlanRequestItemFieldWorth)
+}
+
+func (c *CreatePlanRequestItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreatePlanRequestItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CreatePlanRequestItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CreatePlanRequestItem) MarshalJSON() ([]byte, error) {
+	type embed CreatePlanRequestItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CreatePlanRequestItem) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+// Request body for creating plans.
+type CreatePlansRequest = []*CreatePlanRequestItem
+
+// Response containing created plans and any per-item issues.
+var (
+	createPlansResponseFieldCreated = big.NewInt(1 << 0)
+	createPlansResponseFieldIssues  = big.NewInt(1 << 1)
+)
+
+type CreatePlansResponse struct {
+	// Array of successfully created plans.
+	Created []*AdminPlan `json:"created" url:"created"`
+	// Array of issues encountered during plan creation.
+	Issues []*AdminIssue `json:"issues" url:"issues"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CreatePlansResponse) GetCreated() []*AdminPlan {
+	if c == nil {
+		return nil
+	}
+	return c.Created
+}
+
+func (c *CreatePlansResponse) GetIssues() []*AdminIssue {
+	if c == nil {
+		return nil
+	}
+	return c.Issues
+}
+
+func (c *CreatePlansResponse) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CreatePlansResponse) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetCreated sets the Created field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreatePlansResponse) SetCreated(created []*AdminPlan) {
+	c.Created = created
+	c.require(createPlansResponseFieldCreated)
+}
+
+// SetIssues sets the Issues field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreatePlansResponse) SetIssues(issues []*AdminIssue) {
+	c.Issues = issues
+	c.require(createPlansResponseFieldIssues)
+}
+
+func (c *CreatePlansResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreatePlansResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CreatePlansResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CreatePlansResponse) MarshalJSON() ([]byte, error) {
+	type embed CreatePlansResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CreatePlansResponse) String() string {
 	if c == nil {
 		return "<nil>"
 	}
@@ -13608,6 +14893,109 @@ func (d *DeleteMetricsResponse) String() string {
 	return fmt.Sprintf("%#v", d)
 }
 
+// Response containing deleted plans represented by ID and any per-item issues, including invalid or missing plan IDs.
+var (
+	deletePlansResponseFieldDeleted = big.NewInt(1 << 0)
+	deletePlansResponseFieldIssues  = big.NewInt(1 << 1)
+)
+
+type DeletePlansResponse struct {
+	// Array of deleted plans represented by ID.
+	Deleted []*DeletedResource `json:"deleted" url:"deleted"`
+	// Array of issues encountered during plan deletion.
+	Issues []*AdminIssue `json:"issues" url:"issues"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (d *DeletePlansResponse) GetDeleted() []*DeletedResource {
+	if d == nil {
+		return nil
+	}
+	return d.Deleted
+}
+
+func (d *DeletePlansResponse) GetIssues() []*AdminIssue {
+	if d == nil {
+		return nil
+	}
+	return d.Issues
+}
+
+func (d *DeletePlansResponse) GetExtraProperties() map[string]interface{} {
+	if d == nil {
+		return nil
+	}
+	return d.extraProperties
+}
+
+func (d *DeletePlansResponse) require(field *big.Int) {
+	if d.explicitFields == nil {
+		d.explicitFields = big.NewInt(0)
+	}
+	d.explicitFields.Or(d.explicitFields, field)
+}
+
+// SetDeleted sets the Deleted field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DeletePlansResponse) SetDeleted(deleted []*DeletedResource) {
+	d.Deleted = deleted
+	d.require(deletePlansResponseFieldDeleted)
+}
+
+// SetIssues sets the Issues field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DeletePlansResponse) SetIssues(issues []*AdminIssue) {
+	d.Issues = issues
+	d.require(deletePlansResponseFieldIssues)
+}
+
+func (d *DeletePlansResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler DeletePlansResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*d = DeletePlansResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *d)
+	if err != nil {
+		return err
+	}
+	d.extraProperties = extraProperties
+	d.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (d *DeletePlansResponse) MarshalJSON() ([]byte, error) {
+	type embed DeletePlansResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*d),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, d.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (d *DeletePlansResponse) String() string {
+	if d == nil {
+		return "<nil>"
+	}
+	if len(d.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(d.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(d); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", d)
+}
+
 // Response containing the points boosts that were deleted and any per-item issues.
 var (
 	deletePointsBoostsResponseFieldDeleted = big.NewInt(1 << 0)
@@ -14315,6 +15703,109 @@ func (d *DeleteStreakPausesResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (d *DeleteStreakPausesResponse) String() string {
+	if d == nil {
+		return "<nil>"
+	}
+	if len(d.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(d.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(d); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", d)
+}
+
+// Response containing deleted subscriptions represented by ID and any per-item issues, including invalid or missing subscription IDs.
+var (
+	deleteSubscriptionsResponseFieldDeleted = big.NewInt(1 << 0)
+	deleteSubscriptionsResponseFieldIssues  = big.NewInt(1 << 1)
+)
+
+type DeleteSubscriptionsResponse struct {
+	// Array of deleted subscriptions represented by ID.
+	Deleted []*DeletedResource `json:"deleted" url:"deleted"`
+	// Array of issues encountered during subscription deletion.
+	Issues []*AdminIssue `json:"issues" url:"issues"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (d *DeleteSubscriptionsResponse) GetDeleted() []*DeletedResource {
+	if d == nil {
+		return nil
+	}
+	return d.Deleted
+}
+
+func (d *DeleteSubscriptionsResponse) GetIssues() []*AdminIssue {
+	if d == nil {
+		return nil
+	}
+	return d.Issues
+}
+
+func (d *DeleteSubscriptionsResponse) GetExtraProperties() map[string]interface{} {
+	if d == nil {
+		return nil
+	}
+	return d.extraProperties
+}
+
+func (d *DeleteSubscriptionsResponse) require(field *big.Int) {
+	if d.explicitFields == nil {
+		d.explicitFields = big.NewInt(0)
+	}
+	d.explicitFields.Or(d.explicitFields, field)
+}
+
+// SetDeleted sets the Deleted field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DeleteSubscriptionsResponse) SetDeleted(deleted []*DeletedResource) {
+	d.Deleted = deleted
+	d.require(deleteSubscriptionsResponseFieldDeleted)
+}
+
+// SetIssues sets the Issues field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DeleteSubscriptionsResponse) SetIssues(issues []*AdminIssue) {
+	d.Issues = issues
+	d.require(deleteSubscriptionsResponseFieldIssues)
+}
+
+func (d *DeleteSubscriptionsResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler DeleteSubscriptionsResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*d = DeleteSubscriptionsResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *d)
+	if err != nil {
+		return err
+	}
+	d.extraProperties = extraProperties
+	d.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (d *DeleteSubscriptionsResponse) MarshalJSON() ([]byte, error) {
+	type embed DeleteSubscriptionsResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*d),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, d.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (d *DeleteSubscriptionsResponse) String() string {
 	if d == nil {
 		return "<nil>"
 	}
@@ -15594,6 +17085,9 @@ type ListLeaderboardsResponse = []*AdminLeaderboard
 // A paginated list of metrics.
 type ListMetricsResponse = []*CreatedMetric
 
+// A paginated list of plans.
+type ListPlansResponse = []*AdminPlan
+
 // A paginated list of points boosts.
 type ListPointsBoostsResponse = []*AdminPointsBoost
 
@@ -15611,6 +17105,9 @@ type ListRewardTriggersResponse = []*AdminRewardTrigger
 
 // Response containing a list of rewards.
 type ListRewardsResponse = []*AdminReward
+
+// A paginated list of a user's subscriptions.
+type ListSubscriptionsResponse = []*AdminSubscription
 
 // Array of tenants.
 type ListTenantsResponse = []*AdminTenant
@@ -20481,6 +21978,435 @@ func (r RewardWebhookEventType) Ptr() *RewardWebhookEventType {
 	return &r
 }
 
+// The subscription's current state. Fields you leave out reset to their defaults. Times are ISO 8601; without an offset, they're in the user's timezone.
+var (
+	setSubscriptionRequestItemFieldUserId        = big.NewInt(1 << 0)
+	setSubscriptionRequestItemFieldKey           = big.NewInt(1 << 1)
+	setSubscriptionRequestItemFieldPlan          = big.NewInt(1 << 2)
+	setSubscriptionRequestItemFieldStatus        = big.NewInt(1 << 3)
+	setSubscriptionRequestItemFieldProduct       = big.NewInt(1 << 4)
+	setSubscriptionRequestItemFieldWillRenew     = big.NewInt(1 << 5)
+	setSubscriptionRequestItemFieldInterval      = big.NewInt(1 << 6)
+	setSubscriptionRequestItemFieldIntervalCount = big.NewInt(1 << 7)
+	setSubscriptionRequestItemFieldPrice         = big.NewInt(1 << 8)
+	setSubscriptionRequestItemFieldCurrency      = big.NewInt(1 << 9)
+	setSubscriptionRequestItemFieldStartedAt     = big.NewInt(1 << 10)
+	setSubscriptionRequestItemFieldTrialEndsAt   = big.NewInt(1 << 11)
+	setSubscriptionRequestItemFieldPeriodEndsAt  = big.NewInt(1 << 12)
+	setSubscriptionRequestItemFieldEndedAt       = big.NewInt(1 << 13)
+	setSubscriptionRequestItemFieldAmount        = big.NewInt(1 << 14)
+)
+
+type SetSubscriptionRequestItem struct {
+	// The user's ID in your database.
+	UserId string `json:"userId" url:"userId"`
+	// The subscription's key, unique per user, like your payment provider's subscription ID. 1–100 letters, numbers, hyphens or underscores.
+	Key string `json:"key" url:"key"`
+	// The plan's key.
+	Plan   string                  `json:"plan" url:"plan"`
+	Status AdminSubscriptionStatus `json:"status" url:"status"`
+	// The product ID, usually from your billing provider.
+	Product *string `json:"product,omitempty" url:"product,omitempty"`
+	// Whether the subscription will renew at the end of the billing period.
+	WillRenew *bool `json:"willRenew,omitempty" url:"willRenew,omitempty"`
+	// How often the subscription renews. Defaults to the plan's. `null` makes the subscription lifetime, which can't have a `periodEndsAt`, be `trialing` or renew.
+	Interval *AdminPlanInterval `json:"interval,omitempty" url:"interval,omitempty"`
+	// How many intervals make one billing period. Needs an `interval`; defaults to 1.
+	IntervalCount *int `json:"intervalCount,omitempty" url:"intervalCount,omitempty"`
+	// The price per billing period, with a `currency`. Defaults to the plan's price in your settings' currency, so send a `price` with any other currency.
+	Price *float64 `json:"price,omitempty" url:"price,omitempty"`
+	// The currency of `price` and `amount`, as an ISO 4217 code.
+	Currency *AdminCurrency `json:"currency,omitempty" url:"currency,omitempty"`
+	// When the subscription started. Defaults to when the subscription was first set.
+	StartedAt *string `json:"startedAt,omitempty" url:"startedAt,omitempty"`
+	// When the trial ends. Can't be before `startedAt`.
+	TrialEndsAt *string `json:"trialEndsAt,omitempty" url:"trialEndsAt,omitempty"`
+	// When the current billing period ends. Can't be before `startedAt`.
+	PeriodEndsAt *string `json:"periodEndsAt,omitempty" url:"periodEndsAt,omitempty"`
+	// When the subscription ended. Only for expired subscriptions. Defaults to when the subscription became expired.
+	EndedAt *string `json:"endedAt,omitempty" url:"endedAt,omitempty"`
+	// A payment to record with this change, like a renewal, in `currency`.
+	Amount *float64 `json:"amount,omitempty" url:"amount,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SetSubscriptionRequestItem) GetUserId() string {
+	if s == nil {
+		return ""
+	}
+	return s.UserId
+}
+
+func (s *SetSubscriptionRequestItem) GetKey() string {
+	if s == nil {
+		return ""
+	}
+	return s.Key
+}
+
+func (s *SetSubscriptionRequestItem) GetPlan() string {
+	if s == nil {
+		return ""
+	}
+	return s.Plan
+}
+
+func (s *SetSubscriptionRequestItem) GetStatus() AdminSubscriptionStatus {
+	if s == nil {
+		return ""
+	}
+	return s.Status
+}
+
+func (s *SetSubscriptionRequestItem) GetProduct() *string {
+	if s == nil {
+		return nil
+	}
+	return s.Product
+}
+
+func (s *SetSubscriptionRequestItem) GetWillRenew() *bool {
+	if s == nil {
+		return nil
+	}
+	return s.WillRenew
+}
+
+func (s *SetSubscriptionRequestItem) GetInterval() *AdminPlanInterval {
+	if s == nil {
+		return nil
+	}
+	return s.Interval
+}
+
+func (s *SetSubscriptionRequestItem) GetIntervalCount() *int {
+	if s == nil {
+		return nil
+	}
+	return s.IntervalCount
+}
+
+func (s *SetSubscriptionRequestItem) GetPrice() *float64 {
+	if s == nil {
+		return nil
+	}
+	return s.Price
+}
+
+func (s *SetSubscriptionRequestItem) GetCurrency() *AdminCurrency {
+	if s == nil {
+		return nil
+	}
+	return s.Currency
+}
+
+func (s *SetSubscriptionRequestItem) GetStartedAt() *string {
+	if s == nil {
+		return nil
+	}
+	return s.StartedAt
+}
+
+func (s *SetSubscriptionRequestItem) GetTrialEndsAt() *string {
+	if s == nil {
+		return nil
+	}
+	return s.TrialEndsAt
+}
+
+func (s *SetSubscriptionRequestItem) GetPeriodEndsAt() *string {
+	if s == nil {
+		return nil
+	}
+	return s.PeriodEndsAt
+}
+
+func (s *SetSubscriptionRequestItem) GetEndedAt() *string {
+	if s == nil {
+		return nil
+	}
+	return s.EndedAt
+}
+
+func (s *SetSubscriptionRequestItem) GetAmount() *float64 {
+	if s == nil {
+		return nil
+	}
+	return s.Amount
+}
+
+func (s *SetSubscriptionRequestItem) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SetSubscriptionRequestItem) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetUserId sets the UserId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetSubscriptionRequestItem) SetUserId(userId string) {
+	s.UserId = userId
+	s.require(setSubscriptionRequestItemFieldUserId)
+}
+
+// SetKey sets the Key field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetSubscriptionRequestItem) SetKey(key string) {
+	s.Key = key
+	s.require(setSubscriptionRequestItemFieldKey)
+}
+
+// SetPlan sets the Plan field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetSubscriptionRequestItem) SetPlan(plan string) {
+	s.Plan = plan
+	s.require(setSubscriptionRequestItemFieldPlan)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetSubscriptionRequestItem) SetStatus(status AdminSubscriptionStatus) {
+	s.Status = status
+	s.require(setSubscriptionRequestItemFieldStatus)
+}
+
+// SetProduct sets the Product field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetSubscriptionRequestItem) SetProduct(product *string) {
+	s.Product = product
+	s.require(setSubscriptionRequestItemFieldProduct)
+}
+
+// SetWillRenew sets the WillRenew field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetSubscriptionRequestItem) SetWillRenew(willRenew *bool) {
+	s.WillRenew = willRenew
+	s.require(setSubscriptionRequestItemFieldWillRenew)
+}
+
+// SetInterval sets the Interval field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetSubscriptionRequestItem) SetInterval(interval *AdminPlanInterval) {
+	s.Interval = interval
+	s.require(setSubscriptionRequestItemFieldInterval)
+}
+
+// SetIntervalCount sets the IntervalCount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetSubscriptionRequestItem) SetIntervalCount(intervalCount *int) {
+	s.IntervalCount = intervalCount
+	s.require(setSubscriptionRequestItemFieldIntervalCount)
+}
+
+// SetPrice sets the Price field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetSubscriptionRequestItem) SetPrice(price *float64) {
+	s.Price = price
+	s.require(setSubscriptionRequestItemFieldPrice)
+}
+
+// SetCurrency sets the Currency field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetSubscriptionRequestItem) SetCurrency(currency *AdminCurrency) {
+	s.Currency = currency
+	s.require(setSubscriptionRequestItemFieldCurrency)
+}
+
+// SetStartedAt sets the StartedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetSubscriptionRequestItem) SetStartedAt(startedAt *string) {
+	s.StartedAt = startedAt
+	s.require(setSubscriptionRequestItemFieldStartedAt)
+}
+
+// SetTrialEndsAt sets the TrialEndsAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetSubscriptionRequestItem) SetTrialEndsAt(trialEndsAt *string) {
+	s.TrialEndsAt = trialEndsAt
+	s.require(setSubscriptionRequestItemFieldTrialEndsAt)
+}
+
+// SetPeriodEndsAt sets the PeriodEndsAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetSubscriptionRequestItem) SetPeriodEndsAt(periodEndsAt *string) {
+	s.PeriodEndsAt = periodEndsAt
+	s.require(setSubscriptionRequestItemFieldPeriodEndsAt)
+}
+
+// SetEndedAt sets the EndedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetSubscriptionRequestItem) SetEndedAt(endedAt *string) {
+	s.EndedAt = endedAt
+	s.require(setSubscriptionRequestItemFieldEndedAt)
+}
+
+// SetAmount sets the Amount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetSubscriptionRequestItem) SetAmount(amount *float64) {
+	s.Amount = amount
+	s.require(setSubscriptionRequestItemFieldAmount)
+}
+
+func (s *SetSubscriptionRequestItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler SetSubscriptionRequestItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SetSubscriptionRequestItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SetSubscriptionRequestItem) MarshalJSON() ([]byte, error) {
+	type embed SetSubscriptionRequestItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SetSubscriptionRequestItem) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+// Subscriptions to create or replace.
+type SetSubscriptionsRequest = []*SetSubscriptionRequestItem
+
+// Response containing the subscriptions written and any per-item issues.
+var (
+	setSubscriptionsResponseFieldSubscriptions = big.NewInt(1 << 0)
+	setSubscriptionsResponseFieldIssues        = big.NewInt(1 << 1)
+)
+
+type SetSubscriptionsResponse struct {
+	// Array of subscriptions created or replaced, in the request's order.
+	Subscriptions []*AdminSubscription `json:"subscriptions" url:"subscriptions"`
+	// Array of issues for subscriptions that couldn't be saved, by index.
+	Issues []*AdminIssue `json:"issues" url:"issues"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SetSubscriptionsResponse) GetSubscriptions() []*AdminSubscription {
+	if s == nil {
+		return nil
+	}
+	return s.Subscriptions
+}
+
+func (s *SetSubscriptionsResponse) GetIssues() []*AdminIssue {
+	if s == nil {
+		return nil
+	}
+	return s.Issues
+}
+
+func (s *SetSubscriptionsResponse) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SetSubscriptionsResponse) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetSubscriptions sets the Subscriptions field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetSubscriptionsResponse) SetSubscriptions(subscriptions []*AdminSubscription) {
+	s.Subscriptions = subscriptions
+	s.require(setSubscriptionsResponseFieldSubscriptions)
+}
+
+// SetIssues sets the Issues field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetSubscriptionsResponse) SetIssues(issues []*AdminIssue) {
+	s.Issues = issues
+	s.require(setSubscriptionsResponseFieldIssues)
+}
+
+func (s *SetSubscriptionsResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler SetSubscriptionsResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SetSubscriptionsResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SetSubscriptionsResponse) MarshalJSON() ([]byte, error) {
+	type embed SetSubscriptionsResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SetSubscriptionsResponse) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
 type StreakFrequency string
 
 const (
@@ -23219,6 +25145,283 @@ func (u *UpdateMetricsResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (u *UpdateMetricsResponse) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
+}
+
+// Changes to a plan. Fields you leave out don't change.
+var (
+	updatePlanRequestItemFieldId            = big.NewInt(1 << 0)
+	updatePlanRequestItemFieldName          = big.NewInt(1 << 1)
+	updatePlanRequestItemFieldPrice         = big.NewInt(1 << 2)
+	updatePlanRequestItemFieldInterval      = big.NewInt(1 << 3)
+	updatePlanRequestItemFieldIntervalCount = big.NewInt(1 << 4)
+	updatePlanRequestItemFieldWorth         = big.NewInt(1 << 5)
+)
+
+type UpdatePlanRequestItem struct {
+	// The plan's ID.
+	Id string `json:"id" url:"id"`
+	// The new name.
+	Name *string `json:"name,omitempty" url:"name,omitempty"`
+	// The new price, or `null` to clear the price.
+	Price *float64 `json:"price,omitempty" url:"price,omitempty"`
+	// The new interval, which resets `intervalCount` to 1 unless you send one. `null` makes the plan lifetime.
+	Interval *AdminPlanInterval `json:"interval,omitempty" url:"interval,omitempty"`
+	// The new interval count. Needs an interval.
+	IntervalCount *int `json:"intervalCount,omitempty" url:"intervalCount,omitempty"`
+	// The new worth (LTV).
+	Worth *float64 `json:"worth,omitempty" url:"worth,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UpdatePlanRequestItem) GetId() string {
+	if u == nil {
+		return ""
+	}
+	return u.Id
+}
+
+func (u *UpdatePlanRequestItem) GetName() *string {
+	if u == nil {
+		return nil
+	}
+	return u.Name
+}
+
+func (u *UpdatePlanRequestItem) GetPrice() *float64 {
+	if u == nil {
+		return nil
+	}
+	return u.Price
+}
+
+func (u *UpdatePlanRequestItem) GetInterval() *AdminPlanInterval {
+	if u == nil {
+		return nil
+	}
+	return u.Interval
+}
+
+func (u *UpdatePlanRequestItem) GetIntervalCount() *int {
+	if u == nil {
+		return nil
+	}
+	return u.IntervalCount
+}
+
+func (u *UpdatePlanRequestItem) GetWorth() *float64 {
+	if u == nil {
+		return nil
+	}
+	return u.Worth
+}
+
+func (u *UpdatePlanRequestItem) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UpdatePlanRequestItem) require(field *big.Int) {
+	if u.explicitFields == nil {
+		u.explicitFields = big.NewInt(0)
+	}
+	u.explicitFields.Or(u.explicitFields, field)
+}
+
+// SetId sets the Id field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePlanRequestItem) SetId(id string) {
+	u.Id = id
+	u.require(updatePlanRequestItemFieldId)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePlanRequestItem) SetName(name *string) {
+	u.Name = name
+	u.require(updatePlanRequestItemFieldName)
+}
+
+// SetPrice sets the Price field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePlanRequestItem) SetPrice(price *float64) {
+	u.Price = price
+	u.require(updatePlanRequestItemFieldPrice)
+}
+
+// SetInterval sets the Interval field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePlanRequestItem) SetInterval(interval *AdminPlanInterval) {
+	u.Interval = interval
+	u.require(updatePlanRequestItemFieldInterval)
+}
+
+// SetIntervalCount sets the IntervalCount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePlanRequestItem) SetIntervalCount(intervalCount *int) {
+	u.IntervalCount = intervalCount
+	u.require(updatePlanRequestItemFieldIntervalCount)
+}
+
+// SetWorth sets the Worth field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePlanRequestItem) SetWorth(worth *float64) {
+	u.Worth = worth
+	u.require(updatePlanRequestItemFieldWorth)
+}
+
+func (u *UpdatePlanRequestItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdatePlanRequestItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UpdatePlanRequestItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UpdatePlanRequestItem) MarshalJSON() ([]byte, error) {
+	type embed UpdatePlanRequestItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UpdatePlanRequestItem) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
+}
+
+// Request body for updating plans.
+type UpdatePlansRequest = []*UpdatePlanRequestItem
+
+// Response containing updated plans and any per-item issues identified by plan ID.
+var (
+	updatePlansResponseFieldUpdated = big.NewInt(1 << 0)
+	updatePlansResponseFieldIssues  = big.NewInt(1 << 1)
+)
+
+type UpdatePlansResponse struct {
+	// Array of successfully updated plans.
+	Updated []*AdminPlan `json:"updated" url:"updated"`
+	// Array of issues encountered during plan update.
+	Issues []*AdminIssue `json:"issues" url:"issues"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UpdatePlansResponse) GetUpdated() []*AdminPlan {
+	if u == nil {
+		return nil
+	}
+	return u.Updated
+}
+
+func (u *UpdatePlansResponse) GetIssues() []*AdminIssue {
+	if u == nil {
+		return nil
+	}
+	return u.Issues
+}
+
+func (u *UpdatePlansResponse) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UpdatePlansResponse) require(field *big.Int) {
+	if u.explicitFields == nil {
+		u.explicitFields = big.NewInt(0)
+	}
+	u.explicitFields.Or(u.explicitFields, field)
+}
+
+// SetUpdated sets the Updated field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePlansResponse) SetUpdated(updated []*AdminPlan) {
+	u.Updated = updated
+	u.require(updatePlansResponseFieldUpdated)
+}
+
+// SetIssues sets the Issues field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePlansResponse) SetIssues(issues []*AdminIssue) {
+	u.Issues = issues
+	u.require(updatePlansResponseFieldIssues)
+}
+
+func (u *UpdatePlansResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdatePlansResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UpdatePlansResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UpdatePlansResponse) MarshalJSON() ([]byte, error) {
+	type embed UpdatePlansResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UpdatePlansResponse) String() string {
 	if u == nil {
 		return "<nil>"
 	}

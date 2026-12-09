@@ -23,7 +23,7 @@ type Client struct {
 
 func NewClient(options *core.RequestOptions) *Client {
     if options.SdkVersion == "" {
-        options.SdkVersion = "1.32.0"
+        options.SdkVersion = "1.33.0"
     }
     return &Client{
         WithRawResponse: NewRawClient(options),
@@ -39,7 +39,7 @@ func NewClient(options *core.RequestOptions) *Client {
     }
 }
 
-// Get branding, experimentation, and aggregation settings.
+// Get branding, experimentation, aggregation and currency settings.
 func (c *Client) Get(
     ctx context.Context,
     opts ...option.RequestOption,
@@ -54,7 +54,7 @@ func (c *Client) Get(
     return response.Body, nil
 }
 
-// Update branding, experimentation, and aggregation settings.
+// Update branding, experimentation, aggregation and currency settings.
 func (c *Client) Update(
     ctx context.Context,
     request *admin.UpdateAdminSettingsRequest,

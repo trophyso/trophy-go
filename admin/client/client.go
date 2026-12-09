@@ -9,10 +9,12 @@ import (
     environments "github.com/trophyso/trophy-go/admin/environments"
     leaderboards "github.com/trophyso/trophy-go/admin/leaderboards"
     metrics "github.com/trophyso/trophy-go/admin/metrics"
+    plans "github.com/trophyso/trophy-go/admin/plans"
     pointsclient "github.com/trophyso/trophy-go/admin/points/client"
     client "github.com/trophyso/trophy-go/admin/rewards/client"
     settings "github.com/trophyso/trophy-go/admin/settings"
     streaksclient "github.com/trophyso/trophy-go/admin/streaks/client"
+    subscriptions "github.com/trophyso/trophy-go/admin/subscriptions"
     tenants "github.com/trophyso/trophy-go/admin/tenants"
     core "github.com/trophyso/trophy-go/core"
     internal "github.com/trophyso/trophy-go/internal"
@@ -24,6 +26,8 @@ type Client struct {
     Achievements *achievements.Client
     Rewards *client.Client
     Metrics *metrics.Client
+    Plans *plans.Client
+    Subscriptions *subscriptions.Client
     Leaderboards *leaderboards.Client
     Streaks *streaksclient.Client
     Settings *settings.Client
@@ -39,13 +43,15 @@ type Client struct {
 
 func NewClient(options *core.RequestOptions) *Client {
     if options.SdkVersion == "" {
-        options.SdkVersion = "1.32.0"
+        options.SdkVersion = "1.33.0"
     }
     return &Client{
         Attributes: attributes.NewClient(options),
         Achievements: achievements.NewClient(options),
         Rewards: client.NewClient(options),
         Metrics: metrics.NewClient(options),
+        Plans: plans.NewClient(options),
+        Subscriptions: subscriptions.NewClient(options),
         Leaderboards: leaderboards.NewClient(options),
         Streaks: streaksclient.NewClient(options),
         Settings: settings.NewClient(options),

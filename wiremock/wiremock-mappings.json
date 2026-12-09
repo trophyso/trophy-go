@@ -776,6 +776,45 @@
       }
     },
     {
+      "id": "c305d7fa-5222-4c5a-a615-f4d0a95073ce",
+      "name": "Mark an objective completed for a user - Completed now",
+      "request": {
+        "urlPathTemplate": "/users/{id}/objectives/{key}/complete",
+        "method": "POST",
+        "headers": {
+          "X-API-KEY": {
+            "matches": ".+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "user-123"
+          },
+          "key": {
+            "equalTo": "finish-onboarding"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"key\": \"finish-onboarding\",\n  \"name\": \"Finish onboarding\",\n  \"completedAt\": \"2026-12-01T09:30:00Z\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "c305d7fa-5222-4c5a-a615-f4d0a95073ce",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "9a369f44-e1fb-4f62-a51f-f2e59bb201ac",
       "name": "Get a user's streak status - Successful operation",
       "request": {
@@ -2111,6 +2150,304 @@
       }
     },
     {
+      "id": "9cc22521-f96e-4159-92ae-5cc3d0417939",
+      "name": "List plans - Plans list",
+      "request": {
+        "urlPathTemplate": "/plans",
+        "method": "GET",
+        "headers": {
+          "X-API-KEY": {
+            "matches": ".+"
+          }
+        },
+        "queryParameters": {
+          "limit": {
+            "equalTo": "1"
+          },
+          "skip": {
+            "equalTo": "1"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "[\n  {\n    \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n    \"key\": \"pro\",\n    \"name\": \"Pro\",\n    \"price\": 10,\n    \"interval\": \"month\",\n    \"intervalCount\": 1,\n    \"worth\": 120\n  },\n  {\n    \"id\": \"550e8400-e29b-41d4-a716-446655440001\",\n    \"key\": \"lifetime\",\n    \"name\": \"Lifetime\",\n    \"price\": 199,\n    \"interval\": null,\n    \"intervalCount\": null,\n    \"worth\": 300\n  }\n]",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "9cc22521-f96e-4159-92ae-5cc3d0417939",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "f2238680-a37a-4115-9b3a-358a69a754d8",
+      "name": "Create plans - All requests had errors",
+      "request": {
+        "urlPathTemplate": "/plans",
+        "method": "POST",
+        "headers": {
+          "X-API-KEY": {
+            "matches": ".+"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"created\": [\n    {\n      \"id\": \"id\",\n      \"key\": \"key\",\n      \"name\": \"name\",\n      \"price\": 1.1,\n      \"interval\": \"day\",\n      \"intervalCount\": 1,\n      \"worth\": 1.1\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Key already in use by another plan\"\n    },\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 1,\n      \"severity\": \"error\",\n      \"message\": \"intervalCount needs an interval\"\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "f2238680-a37a-4115-9b3a-358a69a754d8",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "a8fb8384-058f-4c0a-aba3-1128ba1649a4",
+      "name": "Delete plans - Success with no issues",
+      "request": {
+        "urlPathTemplate": "/plans",
+        "method": "DELETE",
+        "headers": {
+          "X-API-KEY": {
+            "matches": ".+"
+          }
+        },
+        "queryParameters": {
+          "ids": {
+            "hasExactly": [
+              {
+                "equalTo": "550e8400-e29b-41d4-a716-446655440000"
+              },
+              {
+                "equalTo": "550e8400-e29b-41d4-a716-446655440001"
+              }
+            ]
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"deleted\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "a8fb8384-058f-4c0a-aba3-1128ba1649a4",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "76bdc880-6df1-4675-9812-ffd123d636a6",
+      "name": "Update plans - Update plan fields",
+      "request": {
+        "urlPathTemplate": "/plans",
+        "method": "PATCH",
+        "headers": {
+          "X-API-KEY": {
+            "matches": ".+"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"updated\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"key\": \"pro\",\n      \"name\": \"Pro (annual)\",\n      \"price\": 100,\n      \"interval\": \"year\",\n      \"intervalCount\": 1,\n      \"worth\": 150\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "76bdc880-6df1-4675-9812-ffd123d636a6",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "54f6c3ad-737f-45dc-bbee-94603a3f46c0",
+      "name": "Get a plan by ID - Monthly plan",
+      "request": {
+        "urlPathTemplate": "/plans/{id}",
+        "method": "GET",
+        "headers": {
+          "X-API-KEY": {
+            "matches": ".+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "550e8400-e29b-41d4-a716-446655440000"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n  \"key\": \"pro\",\n  \"name\": \"Pro\",\n  \"price\": 10,\n  \"interval\": \"month\",\n  \"intervalCount\": 1,\n  \"worth\": 120\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "54f6c3ad-737f-45dc-bbee-94603a3f46c0",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "1b24f0ff-b08e-41a4-94c4-3a5480dba6ae",
+      "name": "List a user's subscriptions - Successful operation",
+      "request": {
+        "urlPathTemplate": "/subscriptions",
+        "method": "GET",
+        "headers": {
+          "X-API-KEY": {
+            "matches": ".+"
+          }
+        },
+        "queryParameters": {
+          "userId": {
+            "equalTo": "user-123"
+          },
+          "limit": {
+            "equalTo": "1"
+          },
+          "skip": {
+            "equalTo": "1"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "[\n  {\n    \"id\": \"3c2b1a0f-9e8d-4c7b-a6f5-e4d3c2b1a0f9\",\n    \"userId\": \"user-123\",\n    \"key\": \"sub_1QxYz\",\n    \"plan\": \"pro\",\n    \"product\": \"pro_monthly\",\n    \"status\": \"active\",\n    \"willRenew\": true,\n    \"interval\": \"month\",\n    \"intervalCount\": 1,\n    \"price\": 9.99,\n    \"currency\": \"USD\",\n    \"startedAt\": \"2026-09-10T09:00:00Z\",\n    \"trialEndsAt\": \"2026-09-17T09:00:00Z\",\n    \"periodEndsAt\": \"2026-12-17T09:00:00Z\",\n    \"endedAt\": null,\n    \"created\": \"2026-09-10T09:00:01Z\",\n    \"updated\": \"2026-11-17T09:00:02Z\"\n  }\n]",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "1b24f0ff-b08e-41a4-94c4-3a5480dba6ae",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "16ecc2e4-8257-498a-a327-82005a39099e",
+      "name": "Create or replace subscriptions - A trial",
+      "request": {
+        "urlPathTemplate": "/subscriptions",
+        "method": "PUT",
+        "headers": {
+          "X-API-KEY": {
+            "matches": ".+"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"subscriptions\": [\n    {\n      \"id\": \"3c2b1a0f-9e8d-4c7b-a6f5-e4d3c2b1a0f9\",\n      \"userId\": \"user-123\",\n      \"key\": \"sub_1QxYz\",\n      \"plan\": \"pro\",\n      \"product\": \"pro_monthly\",\n      \"status\": \"active\",\n      \"willRenew\": true,\n      \"interval\": \"month\",\n      \"intervalCount\": 1,\n      \"price\": 9.99,\n      \"currency\": \"USD\",\n      \"startedAt\": \"2026-09-10T09:00:00Z\",\n      \"trialEndsAt\": \"2026-09-17T09:00:00Z\",\n      \"periodEndsAt\": \"2026-12-17T09:00:00Z\",\n      \"endedAt\": null,\n      \"created\": \"2026-09-10T09:00:01Z\",\n      \"updated\": \"2026-11-17T09:00:02Z\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 1,\n      \"severity\": \"error\",\n      \"message\": \"User does not exist\"\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "16ecc2e4-8257-498a-a327-82005a39099e",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "f5bde6f3-db9c-4e57-8e23-21ef90b1e000",
+      "name": "Delete subscriptions - Success with no issues",
+      "request": {
+        "urlPathTemplate": "/subscriptions",
+        "method": "DELETE",
+        "headers": {
+          "X-API-KEY": {
+            "matches": ".+"
+          }
+        },
+        "queryParameters": {
+          "ids": {
+            "hasExactly": [
+              {
+                "equalTo": "3c2b1a0f-9e8d-4c7b-a6f5-e4d3c2b1a0f9"
+              },
+              {
+                "equalTo": "550e8400-e29b-41d4-a716-446655440001"
+              }
+            ]
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"deleted\": [\n    {\n      \"id\": \"3c2b1a0f-9e8d-4c7b-a6f5-e4d3c2b1a0f9\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "f5bde6f3-db9c-4e57-8e23-21ef90b1e000",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "d31af611-4509-4d40-9871-2e10a7df17de",
       "name": "List leaderboards - Leaderboards list",
       "request": {
@@ -2364,7 +2701,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"branding\": {\n    \"appName\": \"Trophy\",\n    \"appUrl\": \"https://app.example.com\",\n    \"brandColor\": \"#1a2b3c\",\n    \"font\": \"MODERN_SANS\",\n    \"logo\": {\n      \"url\": \"https://cdn.example.com/logo.png\"\n    },\n    \"appIcon\": null\n  },\n  \"experimentation\": {\n    \"controlRatio\": 10,\n    \"userActivationWindow\": 14\n  },\n  \"aggregationPeriod\": \"weekly\"\n}",
+        "body": "{\n  \"branding\": {\n    \"appName\": \"Trophy\",\n    \"appUrl\": \"https://app.example.com\",\n    \"brandColor\": \"#1a2b3c\",\n    \"font\": \"MODERN_SANS\",\n    \"logo\": {\n      \"url\": \"https://cdn.example.com/logo.png\"\n    },\n    \"appIcon\": null\n  },\n  \"experimentation\": {\n    \"controlRatio\": 10,\n    \"userActivationWindow\": 14\n  },\n  \"aggregationPeriod\": \"weekly\",\n  \"currency\": \"USD\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -2396,7 +2733,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"branding\": {\n    \"appName\": \"Trophy\",\n    \"appUrl\": \"https://app.example.com\",\n    \"brandColor\": \"#1a2b3c\",\n    \"font\": \"MODERN_SANS\",\n    \"logo\": {\n      \"url\": \"https://cdn.example.com/logo.png\"\n    },\n    \"appIcon\": null\n  },\n  \"experimentation\": {\n    \"controlRatio\": 10,\n    \"userActivationWindow\": 14\n  },\n  \"aggregationPeriod\": \"weekly\"\n}",
+        "body": "{\n  \"branding\": {\n    \"appName\": \"Trophy\",\n    \"appUrl\": \"https://app.example.com\",\n    \"brandColor\": \"#1a2b3c\",\n    \"font\": \"MODERN_SANS\",\n    \"logo\": {\n      \"url\": \"https://cdn.example.com/logo.png\"\n    },\n    \"appIcon\": null\n  },\n  \"experimentation\": {\n    \"controlRatio\": 10,\n    \"userActivationWindow\": 14\n  },\n  \"aggregationPeriod\": \"weekly\",\n  \"currency\": \"USD\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -3845,6 +4182,6 @@
     }
   ],
   "meta": {
-    "total": 102
+    "total": 111
   }
 }

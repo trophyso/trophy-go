@@ -543,6 +543,32 @@ func TestUsersUpdateGoalWithWireMock(
     VerifyRequestCount(t, "TestUsersUpdateGoalWithWireMock", "PATCH", "/users/user-123/goals/first-essay", nil, 1)
 }
 
+func TestUsersCompleteObjectiveWithWireMock(
+    t *testing.T,
+) {
+    WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+    	if WireMockBaseURL == "" {
+    		WireMockBaseURL = "http://localhost:8080"
+    	}
+    client := client.NewClient(
+        option.WithBaseURL(WireMockBaseURL),
+        option.WithApiKey("test-value"),
+    )
+        request := &trophygo.CompleteObjectiveRequest{}
+    _, invocationErr :=     client.Users.CompleteObjective(
+            context.TODO(),
+            "user-123",
+            "finish-onboarding",
+            request,
+            option.WithHTTPHeader(
+                http.Header{"X-Test-Id": []string{"TestUsersCompleteObjectiveWithWireMock"}},
+            ),
+        )
+
+    require.NoError(t, invocationErr, "Client method call should succeed")
+    VerifyRequestCount(t, "TestUsersCompleteObjectiveWithWireMock", "POST", "/users/user-123/objectives/finish-onboarding/complete", nil, 1)
+}
+
 func TestUsersStreakWithWireMock(
     t *testing.T,
 ) {

@@ -37,6 +37,53 @@ func (u *UsersAchievementsRequest) SetIncludeIncomplete(includeIncomplete *strin
 }
 
 var (
+	completeObjectiveRequestFieldCompletedAt = big.NewInt(1 << 0)
+)
+
+type CompleteObjectiveRequest struct {
+	// When the user completed the objective, in ISO 8601.
+	CompletedAt *string `json:"completedAt,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (c *CompleteObjectiveRequest) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetCompletedAt sets the CompletedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CompleteObjectiveRequest) SetCompletedAt(completedAt *string) {
+	c.CompletedAt = completedAt
+	c.require(completeObjectiveRequestFieldCompletedAt)
+}
+
+func (c *CompleteObjectiveRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler CompleteObjectiveRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*c = CompleteObjectiveRequest(body)
+	return nil
+}
+
+func (c *CompleteObjectiveRequest) MarshalJSON() ([]byte, error) {
+	type embed CompleteObjectiveRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
 	createGoalRequestFieldKey         = big.NewInt(1 << 0)
 	createGoalRequestFieldParent      = big.NewInt(1 << 1)
 	createGoalRequestFieldLabel       = big.NewInt(1 << 2)
@@ -225,7 +272,7 @@ var (
 )
 
 type UsersLeaderboardRequest struct {
-	// Specific run date in YYYY-MM-DD format. If not provided, returns the current run.
+	// Specific run date in YYYY-MM-DD format. If not provided, returns the user's current run, in their timezone, or the last run once the leaderboard has ended.
 	Run *string `json:"-" url:"run,omitempty"`
 	// The number of days to return in the leaderboard history for the user.
 	NumEvents *int `json:"-" url:"numEvents,omitempty"`
@@ -1484,6 +1531,133 @@ func (n *NotificationPreferences) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", n)
+}
+
+var (
+	objectiveCompletionResponseFieldKey         = big.NewInt(1 << 0)
+	objectiveCompletionResponseFieldName        = big.NewInt(1 << 1)
+	objectiveCompletionResponseFieldCompletedAt = big.NewInt(1 << 2)
+)
+
+type ObjectiveCompletionResponse struct {
+	// The objective's key.
+	Key string `json:"key" url:"key"`
+	// The objective's name.
+	Name string `json:"name" url:"name"`
+	// When the user completed the objective.
+	CompletedAt time.Time `json:"completedAt" url:"completedAt"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (o *ObjectiveCompletionResponse) GetKey() string {
+	if o == nil {
+		return ""
+	}
+	return o.Key
+}
+
+func (o *ObjectiveCompletionResponse) GetName() string {
+	if o == nil {
+		return ""
+	}
+	return o.Name
+}
+
+func (o *ObjectiveCompletionResponse) GetCompletedAt() time.Time {
+	if o == nil {
+		return time.Time{}
+	}
+	return o.CompletedAt
+}
+
+func (o *ObjectiveCompletionResponse) GetExtraProperties() map[string]interface{} {
+	if o == nil {
+		return nil
+	}
+	return o.extraProperties
+}
+
+func (o *ObjectiveCompletionResponse) require(field *big.Int) {
+	if o.explicitFields == nil {
+		o.explicitFields = big.NewInt(0)
+	}
+	o.explicitFields.Or(o.explicitFields, field)
+}
+
+// SetKey sets the Key field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (o *ObjectiveCompletionResponse) SetKey(key string) {
+	o.Key = key
+	o.require(objectiveCompletionResponseFieldKey)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (o *ObjectiveCompletionResponse) SetName(name string) {
+	o.Name = name
+	o.require(objectiveCompletionResponseFieldName)
+}
+
+// SetCompletedAt sets the CompletedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (o *ObjectiveCompletionResponse) SetCompletedAt(completedAt time.Time) {
+	o.CompletedAt = completedAt
+	o.require(objectiveCompletionResponseFieldCompletedAt)
+}
+
+func (o *ObjectiveCompletionResponse) UnmarshalJSON(data []byte) error {
+	type embed ObjectiveCompletionResponse
+	var unmarshaler = struct {
+		embed
+		CompletedAt *internal.DateTime `json:"completedAt"`
+	}{
+		embed: embed(*o),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*o = ObjectiveCompletionResponse(unmarshaler.embed)
+	o.CompletedAt = unmarshaler.CompletedAt.Time()
+	extraProperties, err := internal.ExtractExtraProperties(data, *o)
+	if err != nil {
+		return err
+	}
+	o.extraProperties = extraProperties
+	o.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (o *ObjectiveCompletionResponse) MarshalJSON() ([]byte, error) {
+	type embed ObjectiveCompletionResponse
+	var marshaler = struct {
+		embed
+		CompletedAt *internal.DateTime `json:"completedAt"`
+	}{
+		embed:       embed(*o),
+		CompletedAt: internal.NewDateTime(o.CompletedAt),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, o.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (o *ObjectiveCompletionResponse) String() string {
+	if o == nil {
+		return "<nil>"
+	}
+	if len(o.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(o.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(o); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", o)
 }
 
 // Whether meeting any single metric threshold (`OR`) or all configured metric thresholds (`AND`) extends the user's streak. Matches the evaluation mode configured in dashboard streak settings.

@@ -135,6 +135,7 @@ func TestAdminSettingsUpdateWithWireMock(
                 ),
             },
             AggregationPeriod: trophygo.AdminAggregationPeriodWeekly.Ptr(),
+            Currency: trophygo.AdminCurrencyUsd.Ptr(),
         }
     _, invocationErr :=     client.Admin.Settings.Update(
             context.TODO(),
