@@ -4268,6 +4268,96 @@ client.Admin.Metrics.BatchEvents(
 </dl>
 </details>
 
+<details><summary><code>client.Admin.Metrics.SetBaselines(request) -> *trophygo.SetMetricBaselinesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Set historical metric totals for users from before tracking started in Trophy.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &admin.SetMetricBaselinesRequest{
+        Baselines: []*admin.SetMetricBaselinesRequestBaselinesItem{
+            &admin.SetMetricBaselinesRequestBaselinesItem{
+                User: &trophygo.AdminUpsertedUser{
+                    Id: "user-123",
+                    Email: trophygo.String(
+                        "user@example.com",
+                    ),
+                    Tz: trophygo.String(
+                        "Europe/London",
+                    ),
+                },
+                MetricId: "d01dcbcb-d51e-4c12-b054-dc811dcdc623",
+                Value: 48000,
+            },
+            &admin.SetMetricBaselinesRequestBaselinesItem{
+                User: &trophygo.AdminUpsertedUser{
+                    Id: "user-456",
+                },
+                MetricId: "d01dcbcb-d51e-4c12-b054-dc811dcdc623",
+                Value: 1200,
+            },
+        },
+    }
+client.Admin.Metrics.SetBaselines(
+        context.TODO(),
+        request,
+    )
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**baselines:** `[]*admin.SetMetricBaselinesRequestBaselinesItem` — Baselines to set. Maximum 100 per request.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**notify:** `*bool` — Send achievement emails, push notifications, and webhooks for any achievements completed. Defaults to false.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Admin Plans
 <details><summary><code>client.Admin.Plans.List() -> trophygo.ListPlansResponse</code></summary>
 <dl>

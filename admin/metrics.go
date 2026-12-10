@@ -3,6 +3,10 @@
 package admin
 
 import (
+	json "encoding/json"
+	fmt "fmt"
+	trophygo "github.com/trophyso/trophy-go"
+	internal "github.com/trophyso/trophy-go/internal"
 	big "math/big"
 )
 
@@ -66,4 +70,180 @@ func (m *MetricsListRequest) SetLimit(limit *int) {
 func (m *MetricsListRequest) SetSkip(skip *int) {
 	m.Skip = skip
 	m.require(metricsListRequestFieldSkip)
+}
+
+var (
+	setMetricBaselinesRequestFieldBaselines = big.NewInt(1 << 0)
+	setMetricBaselinesRequestFieldNotify    = big.NewInt(1 << 1)
+)
+
+type SetMetricBaselinesRequest struct {
+	// Baselines to set. Maximum 100 per request.
+	Baselines []*SetMetricBaselinesRequestBaselinesItem `json:"baselines" url:"-"`
+	// Send achievement emails, push notifications, and webhooks for any achievements completed. Defaults to false.
+	Notify *bool `json:"notify,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (s *SetMetricBaselinesRequest) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetBaselines sets the Baselines field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetMetricBaselinesRequest) SetBaselines(baselines []*SetMetricBaselinesRequestBaselinesItem) {
+	s.Baselines = baselines
+	s.require(setMetricBaselinesRequestFieldBaselines)
+}
+
+// SetNotify sets the Notify field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetMetricBaselinesRequest) SetNotify(notify *bool) {
+	s.Notify = notify
+	s.require(setMetricBaselinesRequestFieldNotify)
+}
+
+func (s *SetMetricBaselinesRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler SetMetricBaselinesRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*s = SetMetricBaselinesRequest(body)
+	return nil
+}
+
+func (s *SetMetricBaselinesRequest) MarshalJSON() ([]byte, error) {
+	type embed SetMetricBaselinesRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	setMetricBaselinesRequestBaselinesItemFieldUser     = big.NewInt(1 << 0)
+	setMetricBaselinesRequestBaselinesItemFieldMetricId = big.NewInt(1 << 1)
+	setMetricBaselinesRequestBaselinesItemFieldValue    = big.NewInt(1 << 2)
+)
+
+type SetMetricBaselinesRequestBaselinesItem struct {
+	// The user to set the baseline for.
+	User *trophygo.AdminUpsertedUser `json:"user" url:"user"`
+	// The UUID of the metric.
+	MetricId string `json:"metricId" url:"metricId"`
+	// The user's pre-Trophy total for this metric. Replaces any existing baseline.
+	Value float64 `json:"value" url:"value"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SetMetricBaselinesRequestBaselinesItem) GetUser() *trophygo.AdminUpsertedUser {
+	if s == nil {
+		return nil
+	}
+	return s.User
+}
+
+func (s *SetMetricBaselinesRequestBaselinesItem) GetMetricId() string {
+	if s == nil {
+		return ""
+	}
+	return s.MetricId
+}
+
+func (s *SetMetricBaselinesRequestBaselinesItem) GetValue() float64 {
+	if s == nil {
+		return 0
+	}
+	return s.Value
+}
+
+func (s *SetMetricBaselinesRequestBaselinesItem) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SetMetricBaselinesRequestBaselinesItem) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetUser sets the User field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetMetricBaselinesRequestBaselinesItem) SetUser(user *trophygo.AdminUpsertedUser) {
+	s.User = user
+	s.require(setMetricBaselinesRequestBaselinesItemFieldUser)
+}
+
+// SetMetricId sets the MetricId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetMetricBaselinesRequestBaselinesItem) SetMetricId(metricId string) {
+	s.MetricId = metricId
+	s.require(setMetricBaselinesRequestBaselinesItemFieldMetricId)
+}
+
+// SetValue sets the Value field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetMetricBaselinesRequestBaselinesItem) SetValue(value float64) {
+	s.Value = value
+	s.require(setMetricBaselinesRequestBaselinesItemFieldValue)
+}
+
+func (s *SetMetricBaselinesRequestBaselinesItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler SetMetricBaselinesRequestBaselinesItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SetMetricBaselinesRequestBaselinesItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SetMetricBaselinesRequestBaselinesItem) MarshalJSON() ([]byte, error) {
+	type embed SetMetricBaselinesRequestBaselinesItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SetMetricBaselinesRequestBaselinesItem) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
 }

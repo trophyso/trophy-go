@@ -292,4 +292,51 @@ func TestAdminMetricsBatchEventsWithWireMock(
     VerifyRequestCount(t, "TestAdminMetricsBatchEventsWithWireMock", "POST", "/metrics/events", nil, 1)
 }
 
+func TestAdminMetricsSetBaselinesWithWireMock(
+    t *testing.T,
+) {
+    WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+    	if WireMockBaseURL == "" {
+    		WireMockBaseURL = "http://localhost:8080"
+    	}
+    client := client.NewClient(
+        option.WithBaseURL(WireMockBaseURL),
+        option.WithApiKey("test-value"),
+    )
+        request := &admin.SetMetricBaselinesRequest{
+            Baselines: []*admin.SetMetricBaselinesRequestBaselinesItem{
+                &admin.SetMetricBaselinesRequestBaselinesItem{
+                    User: &trophygo.AdminUpsertedUser{
+                        Id: "user-123",
+                        Email: trophygo.String(
+                            "user@example.com",
+                        ),
+                        Tz: trophygo.String(
+                            "Europe/London",
+                        ),
+                    },
+                    MetricId: "d01dcbcb-d51e-4c12-b054-dc811dcdc623",
+                    Value: 48000,
+                },
+                &admin.SetMetricBaselinesRequestBaselinesItem{
+                    User: &trophygo.AdminUpsertedUser{
+                        Id: "user-456",
+                    },
+                    MetricId: "d01dcbcb-d51e-4c12-b054-dc811dcdc623",
+                    Value: 1200,
+                },
+            },
+        }
+    _, invocationErr :=     client.Admin.Metrics.SetBaselines(
+            context.TODO(),
+            request,
+            option.WithHTTPHeader(
+                http.Header{"X-Test-Id": []string{"TestAdminMetricsSetBaselinesWithWireMock"}},
+            ),
+        )
+
+    require.NoError(t, invocationErr, "Client method call should succeed")
+    VerifyRequestCount(t, "TestAdminMetricsSetBaselinesWithWireMock", "POST", "/metrics/baselines", nil, 1)
+}
+
 

@@ -23,7 +23,7 @@ type Client struct {
 
 func NewClient(options *core.RequestOptions) *Client {
     if options.SdkVersion == "" {
-        options.SdkVersion = "1.33.0"
+        options.SdkVersion = "1.34.0"
     }
     return &Client{
         WithRawResponse: NewRawClient(options),
@@ -132,6 +132,23 @@ func (c *Client) BatchEvents(
     opts ...option.RequestOption,
 ) (*trophygo.BatchEventsResponse, error){
     response, err := c.WithRawResponse.BatchEvents(
+        ctx,
+        request,
+        opts...,
+    )
+    if err != nil {
+        return nil, err
+    }
+    return response.Body, nil
+}
+
+// Set historical metric totals for users from before tracking started in Trophy.
+func (c *Client) SetBaselines(
+    ctx context.Context,
+    request *admin.SetMetricBaselinesRequest,
+    opts ...option.RequestOption,
+) (*trophygo.SetMetricBaselinesResponse, error){
+    response, err := c.WithRawResponse.SetBaselines(
         ctx,
         request,
         opts...,

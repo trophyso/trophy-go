@@ -1451,7 +1451,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"created\": [\n    {\n      \"id\": \"id\",\n      \"name\": \"name\",\n      \"key\": \"key\",\n      \"type\": \"user\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Name not a string\"\n    },\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 1,\n      \"severity\": \"error\",\n      \"message\": \"Key already in use by another attribute of this type\"\n    }\n  ]\n}",
+        "body": "{\n  \"created\": [\n    {\n      \"id\": \"id\",\n      \"name\": \"name\",\n      \"key\": \"key\",\n      \"type\": \"user\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Name not a string\"\n    },\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 1,\n      \"severity\": \"error\",\n      \"message\": \"Key already in use by another attribute of this type\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -1494,7 +1494,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"deleted\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
+        "body": "{\n  \"deleted\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -1525,7 +1525,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"updated\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"name\": \"Subscription Plan\",\n      \"key\": \"plan\",\n      \"type\": \"user\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
+        "body": "{\n  \"updated\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"name\": \"Subscription Plan\",\n      \"key\": \"plan\",\n      \"type\": \"user\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -1632,7 +1632,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"created\": [\n    {\n      \"id\": \"id\",\n      \"name\": \"name\",\n      \"description\": \"description\",\n      \"trigger\": \"metric\",\n      \"status\": \"active\",\n      \"badge\": {\n        \"url\": \"url\"\n      },\n      \"userAttributes\": [\n        {\n          \"attributeId\": \"attributeId\",\n          \"attributeValue\": \"attributeValue\"\n        }\n      ],\n      \"key\": \"key\",\n      \"metricId\": \"metricId\",\n      \"metricValue\": 1.1,\n      \"eventAttributes\": [\n        {\n          \"attributeId\": \"attributeId\",\n          \"attributeValue\": \"attributeValue\"\n        }\n      ],\n      \"streakLength\": 1,\n      \"anniversaryYears\": 1,\n      \"achievementIds\": [\n        \"achievementIds\"\n      ]\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Name not a string\"\n    },\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 1,\n      \"severity\": \"error\",\n      \"message\": \"metricId is required for metric achievements\"\n    }\n  ]\n}",
+        "body": "{\n  \"created\": [\n    {\n      \"id\": \"id\",\n      \"name\": \"name\",\n      \"description\": \"description\",\n      \"trigger\": \"metric\",\n      \"status\": \"active\",\n      \"badge\": {\n        \"url\": \"url\"\n      },\n      \"userAttributes\": [\n        {\n          \"attributeId\": \"attributeId\",\n          \"attributeValue\": \"attributeValue\"\n        }\n      ],\n      \"key\": \"key\",\n      \"metricId\": \"metricId\",\n      \"metricValue\": 1.1,\n      \"eventAttributes\": [\n        {\n          \"attributeId\": \"attributeId\",\n          \"attributeValue\": \"attributeValue\"\n        }\n      ],\n      \"streakLength\": 1,\n      \"anniversaryYears\": 1,\n      \"achievementIds\": [\n        \"achievementIds\"\n      ]\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Name not a string\"\n    },\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 1,\n      \"severity\": \"error\",\n      \"message\": \"metricId is required for metric achievements\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -1675,7 +1675,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"deleted\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
+        "body": "{\n  \"deleted\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -1706,7 +1706,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"updated\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"name\": \"First Workout Completed\",\n      \"description\": null,\n      \"trigger\": \"metric\",\n      \"status\": \"active\",\n      \"badge\": null,\n      \"userAttributes\": [\n        {\n          \"attributeId\": \"attributeId\",\n          \"attributeValue\": \"attributeValue\"\n        }\n      ],\n      \"key\": \"key\",\n      \"metricId\": \"660f9500-f30c-42e5-b827-557766550001\",\n      \"metricValue\": 1,\n      \"eventAttributes\": [\n        {\n          \"attributeId\": \"attributeId\",\n          \"attributeValue\": \"attributeValue\"\n        }\n      ],\n      \"streakLength\": 1,\n      \"anniversaryYears\": 1,\n      \"achievementIds\": [\n        \"achievementIds\"\n      ]\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
+        "body": "{\n  \"updated\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"name\": \"First Workout Completed\",\n      \"description\": null,\n      \"trigger\": \"metric\",\n      \"status\": \"active\",\n      \"badge\": null,\n      \"userAttributes\": [\n        {\n          \"attributeId\": \"attributeId\",\n          \"attributeValue\": \"attributeValue\"\n        }\n      ],\n      \"key\": \"key\",\n      \"metricId\": \"660f9500-f30c-42e5-b827-557766550001\",\n      \"metricValue\": 1,\n      \"eventAttributes\": [\n        {\n          \"attributeId\": \"attributeId\",\n          \"attributeValue\": \"attributeValue\"\n        }\n      ],\n      \"streakLength\": 1,\n      \"anniversaryYears\": 1,\n      \"achievementIds\": [\n        \"achievementIds\"\n      ]\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -1813,7 +1813,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"created\": [\n    {\n      \"id\": \"id\",\n      \"name\": \"name\",\n      \"key\": \"key\",\n      \"description\": \"description\",\n      \"status\": \"active\",\n      \"type\": \"points\",\n      \"pointsSystemId\": \"pointsSystemId\",\n      \"points\": 1,\n      \"maxRedemptions\": 1,\n      \"userAttributes\": [\n        {\n          \"attributeId\": \"attributeId\",\n          \"attributeValue\": \"attributeValue\"\n        }\n      ],\n      \"triggers\": [\n        {\n          \"id\": \"id\",\n          \"type\": \"metric\",\n          \"status\": \"active\",\n          \"userAttributes\": [\n            {\n              \"attributeId\": \"attributeId\",\n              \"attributeValue\": \"attributeValue\"\n            }\n          ]\n        }\n      ]\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"triggers[0]: achievementId is required for achievement triggers\"\n    }\n  ]\n}",
+        "body": "{\n  \"created\": [\n    {\n      \"id\": \"id\",\n      \"name\": \"name\",\n      \"key\": \"key\",\n      \"description\": \"description\",\n      \"status\": \"active\",\n      \"type\": \"points\",\n      \"pointsSystemId\": \"pointsSystemId\",\n      \"points\": 1,\n      \"maxRedemptions\": 1,\n      \"userAttributes\": [\n        {\n          \"attributeId\": \"attributeId\",\n          \"attributeValue\": \"attributeValue\"\n        }\n      ],\n      \"triggers\": [\n        {\n          \"id\": \"id\",\n          \"type\": \"metric\",\n          \"status\": \"active\",\n          \"userAttributes\": [\n            {\n              \"attributeId\": \"attributeId\",\n              \"attributeValue\": \"attributeValue\"\n            }\n          ]\n        }\n      ]\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"triggers[0]: achievementId is required for achievement triggers\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -1853,7 +1853,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"deleted\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
+        "body": "{\n  \"deleted\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -1884,7 +1884,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"updated\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"name\": \"Welcome bonus\",\n      \"key\": \"welcome-bonus\",\n      \"description\": \"Points for finishing onboarding\",\n      \"status\": \"active\",\n      \"type\": \"points\",\n      \"pointsSystemId\": \"660f9500-f30c-42e5-b827-557766550001\",\n      \"points\": 150,\n      \"maxRedemptions\": 1,\n      \"userAttributes\": [\n        {\n          \"attributeId\": \"attributeId\",\n          \"attributeValue\": \"attributeValue\"\n        }\n      ]\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
+        "body": "{\n  \"updated\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"name\": \"Welcome bonus\",\n      \"key\": \"welcome-bonus\",\n      \"description\": \"Points for finishing onboarding\",\n      \"status\": \"active\",\n      \"type\": \"points\",\n      \"pointsSystemId\": \"660f9500-f30c-42e5-b827-557766550001\",\n      \"points\": 150,\n      \"maxRedemptions\": 1,\n      \"userAttributes\": [\n        {\n          \"attributeId\": \"attributeId\",\n          \"attributeValue\": \"attributeValue\"\n        }\n      ]\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -1991,7 +1991,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"created\": [\n    {\n      \"id\": \"id\",\n      \"name\": \"name\",\n      \"key\": \"key\",\n      \"unitType\": \"number\",\n      \"units\": \"units\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Name not a string\"\n    },\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 1,\n      \"severity\": \"error\",\n      \"message\": \"Key already in use by another metric\"\n    }\n  ]\n}",
+        "body": "{\n  \"created\": [\n    {\n      \"id\": \"id\",\n      \"name\": \"name\",\n      \"key\": \"key\",\n      \"unitType\": \"number\",\n      \"units\": \"units\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Name not a string\"\n    },\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 1,\n      \"severity\": \"error\",\n      \"message\": \"Key already in use by another metric\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -2034,7 +2034,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"deleted\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
+        "body": "{\n  \"deleted\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -2065,7 +2065,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"updated\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"name\": \"Invites Completed\",\n      \"key\": \"invites-sent\",\n      \"unitType\": \"number\",\n      \"units\": \"invites\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
+        "body": "{\n  \"updated\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"name\": \"Invites Completed\",\n      \"key\": \"invites-sent\",\n      \"unitType\": \"number\",\n      \"units\": \"invites\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -2150,6 +2150,37 @@
       }
     },
     {
+      "id": "ddd74a86-3263-43db-ba09-66518882e337",
+      "name": "Set metric baselines for multiple users - All errors",
+      "request": {
+        "urlPathTemplate": "/metrics/baselines",
+        "method": "POST",
+        "headers": {
+          "X-API-KEY": {
+            "matches": ".+"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"baselines\": [\n    {\n      \"userId\": \"user-123\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"value\": 48000,\n      \"total\": 48750,\n      \"completedAchievementIds\": [\n        \"completedAchievementIds\"\n      ]\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"00000000-0000-0000-0000-000000000000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Metric does not exist\"\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "ddd74a86-3263-43db-ba09-66518882e337",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "9cc22521-f96e-4159-92ae-5cc3d0417939",
       "name": "List plans - Plans list",
       "request": {
@@ -2203,7 +2234,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"created\": [\n    {\n      \"id\": \"id\",\n      \"key\": \"key\",\n      \"name\": \"name\",\n      \"price\": 1.1,\n      \"interval\": \"day\",\n      \"intervalCount\": 1,\n      \"worth\": 1.1\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Key already in use by another plan\"\n    },\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 1,\n      \"severity\": \"error\",\n      \"message\": \"intervalCount needs an interval\"\n    }\n  ]\n}",
+        "body": "{\n  \"created\": [\n    {\n      \"id\": \"id\",\n      \"key\": \"key\",\n      \"name\": \"name\",\n      \"price\": 1.1,\n      \"interval\": \"day\",\n      \"intervalCount\": 1,\n      \"worth\": 1.1\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Key already in use by another plan\"\n    },\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 1,\n      \"severity\": \"error\",\n      \"message\": \"intervalCount needs an interval\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -2246,7 +2277,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"deleted\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
+        "body": "{\n  \"deleted\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -2277,7 +2308,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"updated\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"key\": \"pro\",\n      \"name\": \"Pro (annual)\",\n      \"price\": 100,\n      \"interval\": \"year\",\n      \"intervalCount\": 1,\n      \"worth\": 150\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
+        "body": "{\n  \"updated\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"key\": \"pro\",\n      \"name\": \"Pro (annual)\",\n      \"price\": 100,\n      \"interval\": \"year\",\n      \"intervalCount\": 1,\n      \"worth\": 150\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -2387,7 +2418,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"subscriptions\": [\n    {\n      \"id\": \"3c2b1a0f-9e8d-4c7b-a6f5-e4d3c2b1a0f9\",\n      \"userId\": \"user-123\",\n      \"key\": \"sub_1QxYz\",\n      \"plan\": \"pro\",\n      \"product\": \"pro_monthly\",\n      \"status\": \"active\",\n      \"willRenew\": true,\n      \"interval\": \"month\",\n      \"intervalCount\": 1,\n      \"price\": 9.99,\n      \"currency\": \"USD\",\n      \"startedAt\": \"2026-09-10T09:00:00Z\",\n      \"trialEndsAt\": \"2026-09-17T09:00:00Z\",\n      \"periodEndsAt\": \"2026-12-17T09:00:00Z\",\n      \"endedAt\": null,\n      \"created\": \"2026-09-10T09:00:01Z\",\n      \"updated\": \"2026-11-17T09:00:02Z\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 1,\n      \"severity\": \"error\",\n      \"message\": \"User does not exist\"\n    }\n  ]\n}",
+        "body": "{\n  \"subscriptions\": [\n    {\n      \"id\": \"3c2b1a0f-9e8d-4c7b-a6f5-e4d3c2b1a0f9\",\n      \"userId\": \"user-123\",\n      \"key\": \"sub_1QxYz\",\n      \"plan\": \"pro\",\n      \"product\": \"pro_monthly\",\n      \"status\": \"active\",\n      \"willRenew\": true,\n      \"interval\": \"month\",\n      \"intervalCount\": 1,\n      \"price\": 9.99,\n      \"currency\": \"USD\",\n      \"startedAt\": \"2026-09-10T09:00:00Z\",\n      \"trialEndsAt\": \"2026-09-17T09:00:00Z\",\n      \"periodEndsAt\": \"2026-12-17T09:00:00Z\",\n      \"endedAt\": null,\n      \"created\": \"2026-09-10T09:00:01Z\",\n      \"updated\": \"2026-11-17T09:00:02Z\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 1,\n      \"severity\": \"error\",\n      \"message\": \"User does not exist\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -2430,7 +2461,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"deleted\": [\n    {\n      \"id\": \"3c2b1a0f-9e8d-4c7b-a6f5-e4d3c2b1a0f9\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
+        "body": "{\n  \"deleted\": [\n    {\n      \"id\": \"3c2b1a0f-9e8d-4c7b-a6f5-e4d3c2b1a0f9\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -2501,7 +2532,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"created\": [\n    {\n      \"id\": \"id\",\n      \"name\": \"name\",\n      \"key\": \"key\",\n      \"description\": \"description\",\n      \"status\": \"inactive\",\n      \"rankBy\": \"metric\",\n      \"metricId\": \"metricId\",\n      \"pointsSystemId\": \"pointsSystemId\",\n      \"maxParticipants\": 1,\n      \"start\": \"start\",\n      \"end\": \"end\",\n      \"startTime\": \"09:00\",\n      \"endTime\": \"17:00\",\n      \"breakdownAttributes\": [\n        \"breakdownAttributes\"\n      ],\n      \"runUnit\": \"day\",\n      \"runInterval\": 1,\n      \"userAttributes\": [\n        {\n          \"attributeId\": \"attributeId\",\n          \"attributeValue\": \"attributeValue\"\n        }\n      ]\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
+        "body": "{\n  \"created\": [\n    {\n      \"id\": \"id\",\n      \"name\": \"name\",\n      \"key\": \"key\",\n      \"description\": \"description\",\n      \"status\": \"inactive\",\n      \"rankBy\": \"metric\",\n      \"metricId\": \"metricId\",\n      \"pointsSystemId\": \"pointsSystemId\",\n      \"maxParticipants\": 1,\n      \"start\": \"start\",\n      \"end\": \"end\",\n      \"startTime\": \"09:00\",\n      \"endTime\": \"17:00\",\n      \"breakdownAttributes\": [\n        \"breakdownAttributes\"\n      ],\n      \"runUnit\": \"day\",\n      \"runInterval\": 1,\n      \"userAttributes\": [\n        {\n          \"attributeId\": \"attributeId\",\n          \"attributeValue\": \"attributeValue\"\n        }\n      ]\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -2541,7 +2572,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"deleted\": [\n    {\n      \"id\": \"id\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
+        "body": "{\n  \"deleted\": [\n    {\n      \"id\": \"id\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -2572,7 +2603,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"updated\": [\n    {\n      \"id\": \"id\",\n      \"name\": \"name\",\n      \"key\": \"key\",\n      \"description\": \"description\",\n      \"status\": \"inactive\",\n      \"rankBy\": \"metric\",\n      \"metricId\": \"metricId\",\n      \"pointsSystemId\": \"pointsSystemId\",\n      \"maxParticipants\": 1,\n      \"start\": \"start\",\n      \"end\": \"end\",\n      \"startTime\": \"09:00\",\n      \"endTime\": \"17:00\",\n      \"breakdownAttributes\": [\n        \"breakdownAttributes\"\n      ],\n      \"runUnit\": \"day\",\n      \"runInterval\": 1,\n      \"userAttributes\": [\n        {\n          \"attributeId\": \"attributeId\",\n          \"attributeValue\": \"attributeValue\"\n        }\n      ]\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
+        "body": "{\n  \"updated\": [\n    {\n      \"id\": \"id\",\n      \"name\": \"name\",\n      \"key\": \"key\",\n      \"description\": \"description\",\n      \"status\": \"inactive\",\n      \"rankBy\": \"metric\",\n      \"metricId\": \"metricId\",\n      \"pointsSystemId\": \"pointsSystemId\",\n      \"maxParticipants\": 1,\n      \"start\": \"start\",\n      \"end\": \"end\",\n      \"startTime\": \"09:00\",\n      \"endTime\": \"17:00\",\n      \"breakdownAttributes\": [\n        \"breakdownAttributes\"\n      ],\n      \"runUnit\": \"day\",\n      \"runInterval\": 1,\n      \"userAttributes\": [\n        {\n          \"attributeId\": \"attributeId\",\n          \"attributeValue\": \"attributeValue\"\n        }\n      ]\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -2639,7 +2670,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"restoredUsers\": [\n    \"user-123\",\n    \"user-456\"\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"warning\",\n      \"message\": \"No streak to restore\"\n    }\n  ]\n}",
+        "body": "{\n  \"restoredUsers\": [\n    \"user-123\",\n    \"user-456\"\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 0,\n      \"severity\": \"warning\",\n      \"message\": \"No streak to restore\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -2670,7 +2701,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"resetUsers\": [\n    \"user-123\",\n    \"user-456\"\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
+        "body": "{\n  \"resetUsers\": [\n    \"user-123\",\n    \"user-456\"\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -2764,7 +2795,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"created\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user_123\",\n      \"key\": \"app_XXXXX.YOUR_API_KEY\",\n      \"prefix\": \"app_XXXXX\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
+        "body": "{\n  \"created\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user_123\",\n      \"key\": \"app_XXXXX.YOUR_API_KEY\",\n      \"prefix\": \"app_XXXXX\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -2804,7 +2835,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"deleted\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
+        "body": "{\n  \"deleted\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -2907,7 +2938,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"created\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"customerId\": \"customer_12345\",\n      \"name\": \"Acme Corp\",\n      \"status\": \"active\",\n      \"created\": \"2024-01-15T09:30:00Z\",\n      \"updated\": \"2024-01-15T09:30:00Z\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Customer ID \\\"customer_12345\\\" already exists in this environment\"\n    }\n  ]\n}",
+        "body": "{\n  \"created\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"customerId\": \"customer_12345\",\n      \"name\": \"Acme Corp\",\n      \"status\": \"active\",\n      \"created\": \"2024-01-15T09:30:00Z\",\n      \"updated\": \"2024-01-15T09:30:00Z\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Customer ID \\\"customer_12345\\\" already exists in this environment\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -2950,7 +2981,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"deleted\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
+        "body": "{\n  \"deleted\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -2981,7 +3012,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"updated\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"customerId\": \"customer_12345\",\n      \"name\": \"Acme Corporation\",\n      \"status\": \"active\",\n      \"created\": \"2026-01-15T09:30:00Z\",\n      \"updated\": \"2026-05-16T10:00:00Z\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
+        "body": "{\n  \"updated\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"customerId\": \"customer_12345\",\n      \"name\": \"Acme Corporation\",\n      \"status\": \"active\",\n      \"created\": \"2026-01-15T09:30:00Z\",\n      \"updated\": \"2026-05-16T10:00:00Z\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -3088,7 +3119,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"created\": [\n    {\n      \"id\": \"id\",\n      \"name\": \"name\",\n      \"key\": \"key\",\n      \"description\": \"description\",\n      \"status\": \"active\",\n      \"badge\": {\n        \"url\": \"url\"\n      },\n      \"maxPoints\": 1,\n      \"levels\": [\n        {\n          \"id\": \"id\",\n          \"name\": \"name\",\n          \"key\": \"key\",\n          \"points\": 1,\n          \"description\": \"description\",\n          \"badge\": null\n        }\n      ],\n      \"boosts\": [\n        {\n          \"id\": \"id\",\n          \"name\": \"name\",\n          \"status\": \"active\",\n          \"start\": \"start\",\n          \"end\": null,\n          \"multiplier\": 1.1,\n          \"rounding\": \"down\",\n          \"userId\": null\n        }\n      ],\n      \"triggers\": [\n        {\n          \"id\": \"id\",\n          \"type\": \"metric\",\n          \"points\": 1,\n          \"status\": \"active\",\n          \"userAttributes\": [\n            {\n              \"attributeId\": \"attributeId\",\n              \"attributeValue\": \"attributeValue\"\n            }\n          ],\n          \"blockIfOutOfPoints\": true\n        }\n      ]\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"name must be a string\"\n    }\n  ]\n}",
+        "body": "{\n  \"created\": [\n    {\n      \"id\": \"id\",\n      \"name\": \"name\",\n      \"key\": \"key\",\n      \"description\": \"description\",\n      \"status\": \"active\",\n      \"badge\": {\n        \"url\": \"url\"\n      },\n      \"maxPoints\": 1,\n      \"levels\": [\n        {\n          \"id\": \"id\",\n          \"name\": \"name\",\n          \"key\": \"key\",\n          \"points\": 1,\n          \"description\": \"description\",\n          \"badge\": null\n        }\n      ],\n      \"boosts\": [\n        {\n          \"id\": \"id\",\n          \"name\": \"name\",\n          \"status\": \"active\",\n          \"start\": \"start\",\n          \"end\": null,\n          \"multiplier\": 1.1,\n          \"rounding\": \"down\",\n          \"userId\": null\n        }\n      ],\n      \"triggers\": [\n        {\n          \"id\": \"id\",\n          \"type\": \"metric\",\n          \"points\": 1,\n          \"status\": \"active\",\n          \"userAttributes\": [\n            {\n              \"attributeId\": \"attributeId\",\n              \"attributeValue\": \"attributeValue\"\n            }\n          ],\n          \"blockIfOutOfPoints\": true\n        }\n      ]\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"name must be a string\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -3128,7 +3159,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"deleted\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
+        "body": "{\n  \"deleted\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -3159,7 +3190,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"updated\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"name\": \"New Name\",\n      \"key\": \"xp\",\n      \"description\": \"\",\n      \"status\": \"active\",\n      \"badge\": null,\n      \"maxPoints\": null\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
+        "body": "{\n  \"updated\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"name\": \"New Name\",\n      \"key\": \"xp\",\n      \"description\": \"\",\n      \"status\": \"active\",\n      \"badge\": null,\n      \"maxPoints\": null\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -3275,7 +3306,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"created\": [\n    {\n      \"id\": \"id\",\n      \"name\": \"name\",\n      \"status\": \"active\",\n      \"start\": \"start\",\n      \"end\": \"end\",\n      \"multiplier\": 1.1,\n      \"rounding\": \"down\",\n      \"userId\": \"userId\",\n      \"userAttributes\": [\n        {\n          \"attributeId\": \"attributeId\",\n          \"attributeValue\": \"attributeValue\"\n        }\n      ]\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"User does not exist\"\n    }\n  ]\n}",
+        "body": "{\n  \"created\": [\n    {\n      \"id\": \"id\",\n      \"name\": \"name\",\n      \"status\": \"active\",\n      \"start\": \"start\",\n      \"end\": \"end\",\n      \"multiplier\": 1.1,\n      \"rounding\": \"down\",\n      \"userId\": \"userId\",\n      \"userAttributes\": [\n        {\n          \"attributeId\": \"attributeId\",\n          \"attributeValue\": \"attributeValue\"\n        }\n      ]\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"User does not exist\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -3320,7 +3351,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"deleted\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\"\n    },\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440001\"\n    },\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440002\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
+        "body": "{\n  \"deleted\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\"\n    },\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440001\"\n    },\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440002\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -3356,7 +3387,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"updated\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"name\": \"Updated Boost Name\",\n      \"status\": \"active\",\n      \"start\": \"2024-01-01\",\n      \"end\": \"2024-01-03\",\n      \"multiplier\": 3,\n      \"rounding\": \"down\",\n      \"userId\": \"user-123\",\n      \"userAttributes\": [\n        {\n          \"attributeId\": \"attributeId\",\n          \"attributeValue\": \"attributeValue\"\n        }\n      ]\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
+        "body": "{\n  \"updated\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"name\": \"Updated Boost Name\",\n      \"status\": \"active\",\n      \"start\": \"2024-01-01\",\n      \"end\": \"2024-01-03\",\n      \"multiplier\": 3,\n      \"rounding\": \"down\",\n      \"userId\": \"user-123\",\n      \"userAttributes\": [\n        {\n          \"attributeId\": \"attributeId\",\n          \"attributeValue\": \"attributeValue\"\n        }\n      ]\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -3475,7 +3506,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"created\": [\n    {\n      \"id\": \"id\",\n      \"name\": \"name\",\n      \"key\": \"key\",\n      \"points\": 1,\n      \"description\": \"description\",\n      \"badge\": {\n        \"url\": \"url\"\n      }\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Key already in use by another level\"\n    }\n  ]\n}",
+        "body": "{\n  \"created\": [\n    {\n      \"id\": \"id\",\n      \"name\": \"name\",\n      \"key\": \"key\",\n      \"points\": 1,\n      \"description\": \"description\",\n      \"badge\": {\n        \"url\": \"url\"\n      }\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Key already in use by another level\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -3520,7 +3551,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"deleted\": [\n    {\n      \"id\": \"a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
+        "body": "{\n  \"deleted\": [\n    {\n      \"id\": \"a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -3556,7 +3587,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"updated\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"name\": \"Bronze Tier\",\n      \"key\": \"bronze\",\n      \"points\": 150,\n      \"description\": \"Starting level\",\n      \"badge\": null\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
+        "body": "{\n  \"updated\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"name\": \"Bronze Tier\",\n      \"key\": \"bronze\",\n      \"points\": 150,\n      \"description\": \"Starting level\",\n      \"badge\": null\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -3675,7 +3706,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"created\": [\n    {\n      \"id\": \"id\",\n      \"type\": \"metric\",\n      \"points\": 1,\n      \"status\": \"active\",\n      \"userAttributes\": [\n        {\n          \"attributeId\": \"attributeId\",\n          \"attributeValue\": \"attributeValue\"\n        }\n      ],\n      \"metricId\": \"metricId\",\n      \"metricThreshold\": 1,\n      \"eventAttributes\": [\n        {\n          \"attributeId\": \"attributeId\",\n          \"attributeValue\": \"attributeValue\"\n        }\n      ],\n      \"achievementId\": \"achievementId\",\n      \"streakLength\": 1,\n      \"timeUnit\": \"hours\",\n      \"timeInterval\": 1,\n      \"blockIfOutOfPoints\": true\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
+        "body": "{\n  \"created\": [\n    {\n      \"id\": \"id\",\n      \"type\": \"metric\",\n      \"points\": 1,\n      \"status\": \"active\",\n      \"userAttributes\": [\n        {\n          \"attributeId\": \"attributeId\",\n          \"attributeValue\": \"attributeValue\"\n        }\n      ],\n      \"metricId\": \"metricId\",\n      \"metricThreshold\": 1,\n      \"eventAttributes\": [\n        {\n          \"attributeId\": \"attributeId\",\n          \"attributeValue\": \"attributeValue\"\n        }\n      ],\n      \"achievementId\": \"achievementId\",\n      \"streakLength\": 1,\n      \"timeUnit\": \"hours\",\n      \"timeInterval\": 1,\n      \"blockIfOutOfPoints\": true\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -3720,7 +3751,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"deleted\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
+        "body": "{\n  \"deleted\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -3756,7 +3787,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"updated\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"type\": \"metric\",\n      \"points\": 20,\n      \"status\": \"active\",\n      \"userAttributes\": [\n        {\n          \"attributeId\": \"attributeId\",\n          \"attributeValue\": \"attributeValue\"\n        }\n      ],\n      \"metricId\": \"660f9500-f30c-42e5-b827-557766550001\",\n      \"metricThreshold\": 5,\n      \"eventAttributes\": [\n        {\n          \"attributeId\": \"attributeId\",\n          \"attributeValue\": \"attributeValue\"\n        }\n      ],\n      \"achievementId\": \"achievementId\",\n      \"streakLength\": 1,\n      \"timeUnit\": \"hours\",\n      \"timeInterval\": 1,\n      \"blockIfOutOfPoints\": false\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
+        "body": "{\n  \"updated\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"type\": \"metric\",\n      \"points\": 20,\n      \"status\": \"active\",\n      \"userAttributes\": [\n        {\n          \"attributeId\": \"attributeId\",\n          \"attributeValue\": \"attributeValue\"\n        }\n      ],\n      \"metricId\": \"660f9500-f30c-42e5-b827-557766550001\",\n      \"metricThreshold\": 5,\n      \"eventAttributes\": [\n        {\n          \"attributeId\": \"attributeId\",\n          \"attributeValue\": \"attributeValue\"\n        }\n      ],\n      \"achievementId\": \"achievementId\",\n      \"streakLength\": 1,\n      \"timeUnit\": \"hours\",\n      \"timeInterval\": 1,\n      \"blockIfOutOfPoints\": false\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -3875,7 +3906,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"created\": [\n    {\n      \"id\": \"id\",\n      \"type\": \"metric\",\n      \"status\": \"active\",\n      \"userAttributes\": [\n        {\n          \"attributeId\": \"attributeId\",\n          \"attributeValue\": \"attributeValue\"\n        }\n      ],\n      \"metricId\": \"metricId\",\n      \"metricThreshold\": 1,\n      \"eventAttributes\": [\n        {\n          \"attributeId\": \"attributeId\",\n          \"attributeValue\": \"attributeValue\"\n        }\n      ],\n      \"achievementId\": \"achievementId\",\n      \"streakLength\": 1,\n      \"leaderboardId\": \"leaderboardId\",\n      \"rank\": 1\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Metric not found\"\n    }\n  ]\n}",
+        "body": "{\n  \"created\": [\n    {\n      \"id\": \"id\",\n      \"type\": \"metric\",\n      \"status\": \"active\",\n      \"userAttributes\": [\n        {\n          \"attributeId\": \"attributeId\",\n          \"attributeValue\": \"attributeValue\"\n        }\n      ],\n      \"metricId\": \"metricId\",\n      \"metricThreshold\": 1,\n      \"eventAttributes\": [\n        {\n          \"attributeId\": \"attributeId\",\n          \"attributeValue\": \"attributeValue\"\n        }\n      ],\n      \"achievementId\": \"achievementId\",\n      \"streakLength\": 1,\n      \"leaderboardId\": \"leaderboardId\",\n      \"rank\": 1\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Metric not found\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -3920,7 +3951,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"deleted\": [\n    {\n      \"id\": \"880b1700-b52e-44a7-d049-779988770003\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
+        "body": "{\n  \"deleted\": [\n    {\n      \"id\": \"880b1700-b52e-44a7-d049-779988770003\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -3956,7 +3987,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"updated\": [\n    {\n      \"id\": \"880b1700-b52e-44a7-d049-779988770003\",\n      \"type\": \"metric\",\n      \"status\": \"active\",\n      \"userAttributes\": [\n        {\n          \"attributeId\": \"attributeId\",\n          \"attributeValue\": \"attributeValue\"\n        }\n      ],\n      \"metricId\": \"990c2800-c63f-45b8-e15a-88aa99880004\",\n      \"metricThreshold\": 10,\n      \"eventAttributes\": [\n        {\n          \"attributeId\": \"attributeId\",\n          \"attributeValue\": \"attributeValue\"\n        }\n      ],\n      \"achievementId\": \"achievementId\",\n      \"streakLength\": 1,\n      \"leaderboardId\": \"leaderboardId\",\n      \"rank\": 1\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
+        "body": "{\n  \"updated\": [\n    {\n      \"id\": \"880b1700-b52e-44a7-d049-779988770003\",\n      \"type\": \"metric\",\n      \"status\": \"active\",\n      \"userAttributes\": [\n        {\n          \"attributeId\": \"attributeId\",\n          \"attributeValue\": \"attributeValue\"\n        }\n      ],\n      \"metricId\": \"990c2800-c63f-45b8-e15a-88aa99880004\",\n      \"metricThreshold\": 10,\n      \"eventAttributes\": [\n        {\n          \"attributeId\": \"attributeId\",\n          \"attributeValue\": \"attributeValue\"\n        }\n      ],\n      \"achievementId\": \"achievementId\",\n      \"streakLength\": 1,\n      \"leaderboardId\": \"leaderboardId\",\n      \"rank\": 1\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -4026,7 +4057,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-789\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"warning\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
+        "body": "{\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-789\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 0,\n      \"severity\": \"warning\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -4057,7 +4088,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"created\": [\n    {\n      \"id\": \"id\",\n      \"userId\": \"user-123\",\n      \"start\": \"2026-08-20\",\n      \"end\": \"2026-08-27\",\n      \"status\": \"active\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"non-existent-user\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"User does not exist\"\n    }\n  ]\n}",
+        "body": "{\n  \"created\": [\n    {\n      \"id\": \"id\",\n      \"userId\": \"user-123\",\n      \"start\": \"2026-08-20\",\n      \"end\": \"2026-08-27\",\n      \"status\": \"active\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"non-existent-user\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"User does not exist\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -4100,7 +4131,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"deleted\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
+        "body": "{\n  \"deleted\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -4182,6 +4213,6 @@
     }
   ],
   "meta": {
-    "total": 111
+    "total": 112
   }
 }

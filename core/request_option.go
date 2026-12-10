@@ -57,7 +57,7 @@ func (r *RequestOptions) ToHeader() http.Header {
 	if r.ApiKey != "" {
 		header.Set("X-API-KEY", fmt.Sprintf("%v", r.ApiKey))
 	}
-	sdkVersion := fmt.Sprintf("%v", "1.33.0")
+	sdkVersion := fmt.Sprintf("%v", "1.34.0")
 	if r.SdkVersion != "" {
 		sdkVersion = fmt.Sprintf("%v", r.SdkVersion)
 	}

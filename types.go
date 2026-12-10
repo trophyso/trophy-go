@@ -2477,9 +2477,10 @@ var (
 	adminIssueFieldId       = big.NewInt(1 << 0)
 	adminIssueFieldUserId   = big.NewInt(1 << 1)
 	adminIssueFieldBoostId  = big.NewInt(1 << 2)
-	adminIssueFieldIndex    = big.NewInt(1 << 3)
-	adminIssueFieldSeverity = big.NewInt(1 << 4)
-	adminIssueFieldMessage  = big.NewInt(1 << 5)
+	adminIssueFieldMetricId = big.NewInt(1 << 3)
+	adminIssueFieldIndex    = big.NewInt(1 << 4)
+	adminIssueFieldSeverity = big.NewInt(1 << 5)
+	adminIssueFieldMessage  = big.NewInt(1 << 6)
 )
 
 type AdminIssue struct {
@@ -2489,6 +2490,8 @@ type AdminIssue struct {
 	UserId *string `json:"userId,omitempty" url:"userId,omitempty"`
 	// The ID of the points boost the issue relates to, when applicable.
 	BoostId *string `json:"boostId,omitempty" url:"boostId,omitempty"`
+	// The ID of the metric the issue relates to, when applicable.
+	MetricId *string `json:"metricId,omitempty" url:"metricId,omitempty"`
 	// The zero-based index of the item the issue relates to, when no resource ID exists yet.
 	Index *int `json:"index,omitempty" url:"index,omitempty"`
 	// The severity level of the issue.
@@ -2522,6 +2525,13 @@ func (a *AdminIssue) GetBoostId() *string {
 		return nil
 	}
 	return a.BoostId
+}
+
+func (a *AdminIssue) GetMetricId() *string {
+	if a == nil {
+		return nil
+	}
+	return a.MetricId
 }
 
 func (a *AdminIssue) GetIndex() *int {
@@ -2578,6 +2588,13 @@ func (a *AdminIssue) SetUserId(userId *string) {
 func (a *AdminIssue) SetBoostId(boostId *string) {
 	a.BoostId = boostId
 	a.require(adminIssueFieldBoostId)
+}
+
+// SetMetricId sets the MetricId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdminIssue) SetMetricId(metricId *string) {
+	a.MetricId = metricId
+	a.require(adminIssueFieldMetricId)
 }
 
 // SetIndex sets the Index field and marks it as non-optional;
@@ -7232,6 +7249,211 @@ func NewAdminTenantStatusFromString(s string) (AdminTenantStatus, error) {
 
 func (a AdminTenantStatus) Ptr() *AdminTenantStatus {
 	return &a
+}
+
+// A user to identify inline. Created if not found, or updated with any fields provided.
+var (
+	adminUpsertedUserFieldId                = big.NewInt(1 << 0)
+	adminUpsertedUserFieldEmail             = big.NewInt(1 << 1)
+	adminUpsertedUserFieldName              = big.NewInt(1 << 2)
+	adminUpsertedUserFieldTz                = big.NewInt(1 << 3)
+	adminUpsertedUserFieldSignUpDate        = big.NewInt(1 << 4)
+	adminUpsertedUserFieldDeviceTokens      = big.NewInt(1 << 5)
+	adminUpsertedUserFieldSubscribeToEmails = big.NewInt(1 << 6)
+	adminUpsertedUserFieldAttributes        = big.NewInt(1 << 7)
+)
+
+type AdminUpsertedUser struct {
+	// The ID of the user in your database.
+	Id string `json:"id" url:"id"`
+	// The user's email address. Required if subscribeToEmails is true.
+	Email *string `json:"email,omitempty" url:"email,omitempty"`
+	// The name to refer to the user by in emails.
+	Name *string `json:"name,omitempty" url:"name,omitempty"`
+	// The user's IANA timezone name.
+	Tz *string `json:"tz,omitempty" url:"tz,omitempty"`
+	// The date the user signed up, as YYYY-MM-DD.
+	SignUpDate *string `json:"signUpDate,omitempty" url:"signUpDate,omitempty"`
+	// Device tokens for push notifications.
+	DeviceTokens []string `json:"deviceTokens,omitempty" url:"deviceTokens,omitempty"`
+	// Whether the user receives Trophy emails. If false, no email address is stored.
+	SubscribeToEmails *bool `json:"subscribeToEmails,omitempty" url:"subscribeToEmails,omitempty"`
+	// User attributes as key-value pairs.
+	Attributes map[string]*string `json:"attributes,omitempty" url:"attributes,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (a *AdminUpsertedUser) GetId() string {
+	if a == nil {
+		return ""
+	}
+	return a.Id
+}
+
+func (a *AdminUpsertedUser) GetEmail() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Email
+}
+
+func (a *AdminUpsertedUser) GetName() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Name
+}
+
+func (a *AdminUpsertedUser) GetTz() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Tz
+}
+
+func (a *AdminUpsertedUser) GetSignUpDate() *string {
+	if a == nil {
+		return nil
+	}
+	return a.SignUpDate
+}
+
+func (a *AdminUpsertedUser) GetDeviceTokens() []string {
+	if a == nil {
+		return nil
+	}
+	return a.DeviceTokens
+}
+
+func (a *AdminUpsertedUser) GetSubscribeToEmails() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.SubscribeToEmails
+}
+
+func (a *AdminUpsertedUser) GetAttributes() map[string]*string {
+	if a == nil {
+		return nil
+	}
+	return a.Attributes
+}
+
+func (a *AdminUpsertedUser) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
+	return a.extraProperties
+}
+
+func (a *AdminUpsertedUser) require(field *big.Int) {
+	if a.explicitFields == nil {
+		a.explicitFields = big.NewInt(0)
+	}
+	a.explicitFields.Or(a.explicitFields, field)
+}
+
+// SetId sets the Id field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdminUpsertedUser) SetId(id string) {
+	a.Id = id
+	a.require(adminUpsertedUserFieldId)
+}
+
+// SetEmail sets the Email field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdminUpsertedUser) SetEmail(email *string) {
+	a.Email = email
+	a.require(adminUpsertedUserFieldEmail)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdminUpsertedUser) SetName(name *string) {
+	a.Name = name
+	a.require(adminUpsertedUserFieldName)
+}
+
+// SetTz sets the Tz field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdminUpsertedUser) SetTz(tz *string) {
+	a.Tz = tz
+	a.require(adminUpsertedUserFieldTz)
+}
+
+// SetSignUpDate sets the SignUpDate field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdminUpsertedUser) SetSignUpDate(signUpDate *string) {
+	a.SignUpDate = signUpDate
+	a.require(adminUpsertedUserFieldSignUpDate)
+}
+
+// SetDeviceTokens sets the DeviceTokens field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdminUpsertedUser) SetDeviceTokens(deviceTokens []string) {
+	a.DeviceTokens = deviceTokens
+	a.require(adminUpsertedUserFieldDeviceTokens)
+}
+
+// SetSubscribeToEmails sets the SubscribeToEmails field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdminUpsertedUser) SetSubscribeToEmails(subscribeToEmails *bool) {
+	a.SubscribeToEmails = subscribeToEmails
+	a.require(adminUpsertedUserFieldSubscribeToEmails)
+}
+
+// SetAttributes sets the Attributes field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdminUpsertedUser) SetAttributes(attributes map[string]*string) {
+	a.Attributes = attributes
+	a.require(adminUpsertedUserFieldAttributes)
+}
+
+func (a *AdminUpsertedUser) UnmarshalJSON(data []byte) error {
+	type unmarshaler AdminUpsertedUser
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*a = AdminUpsertedUser(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *a)
+	if err != nil {
+		return err
+	}
+	a.extraProperties = extraProperties
+	a.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (a *AdminUpsertedUser) MarshalJSON() ([]byte, error) {
+	type embed AdminUpsertedUser
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*a),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (a *AdminUpsertedUser) String() string {
+	if a == nil {
+		return "<nil>"
+	}
+	if len(a.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(a); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", a)
 }
 
 var (
@@ -17112,6 +17334,160 @@ type ListSubscriptionsResponse = []*AdminSubscription
 // Array of tenants.
 type ListTenantsResponse = []*AdminTenant
 
+// A user's metric baseline.
+var (
+	metricBaselineFieldUserId                  = big.NewInt(1 << 0)
+	metricBaselineFieldMetricId                = big.NewInt(1 << 1)
+	metricBaselineFieldValue                   = big.NewInt(1 << 2)
+	metricBaselineFieldTotal                   = big.NewInt(1 << 3)
+	metricBaselineFieldCompletedAchievementIds = big.NewInt(1 << 4)
+)
+
+type MetricBaseline struct {
+	// The ID of the user in your database.
+	UserId string `json:"userId" url:"userId"`
+	// The UUID of the metric.
+	MetricId string `json:"metricId" url:"metricId"`
+	// The baseline value set for this metric.
+	Value float64 `json:"value" url:"value"`
+	// The user's lifetime total for this metric, including the baseline.
+	Total float64 `json:"total" url:"total"`
+	// IDs of achievements completed by setting this baseline.
+	CompletedAchievementIds []string `json:"completedAchievementIds" url:"completedAchievementIds"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (m *MetricBaseline) GetUserId() string {
+	if m == nil {
+		return ""
+	}
+	return m.UserId
+}
+
+func (m *MetricBaseline) GetMetricId() string {
+	if m == nil {
+		return ""
+	}
+	return m.MetricId
+}
+
+func (m *MetricBaseline) GetValue() float64 {
+	if m == nil {
+		return 0
+	}
+	return m.Value
+}
+
+func (m *MetricBaseline) GetTotal() float64 {
+	if m == nil {
+		return 0
+	}
+	return m.Total
+}
+
+func (m *MetricBaseline) GetCompletedAchievementIds() []string {
+	if m == nil {
+		return nil
+	}
+	return m.CompletedAchievementIds
+}
+
+func (m *MetricBaseline) GetExtraProperties() map[string]interface{} {
+	if m == nil {
+		return nil
+	}
+	return m.extraProperties
+}
+
+func (m *MetricBaseline) require(field *big.Int) {
+	if m.explicitFields == nil {
+		m.explicitFields = big.NewInt(0)
+	}
+	m.explicitFields.Or(m.explicitFields, field)
+}
+
+// SetUserId sets the UserId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *MetricBaseline) SetUserId(userId string) {
+	m.UserId = userId
+	m.require(metricBaselineFieldUserId)
+}
+
+// SetMetricId sets the MetricId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *MetricBaseline) SetMetricId(metricId string) {
+	m.MetricId = metricId
+	m.require(metricBaselineFieldMetricId)
+}
+
+// SetValue sets the Value field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *MetricBaseline) SetValue(value float64) {
+	m.Value = value
+	m.require(metricBaselineFieldValue)
+}
+
+// SetTotal sets the Total field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *MetricBaseline) SetTotal(total float64) {
+	m.Total = total
+	m.require(metricBaselineFieldTotal)
+}
+
+// SetCompletedAchievementIds sets the CompletedAchievementIds field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *MetricBaseline) SetCompletedAchievementIds(completedAchievementIds []string) {
+	m.CompletedAchievementIds = completedAchievementIds
+	m.require(metricBaselineFieldCompletedAchievementIds)
+}
+
+func (m *MetricBaseline) UnmarshalJSON(data []byte) error {
+	type unmarshaler MetricBaseline
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*m = MetricBaseline(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *m)
+	if err != nil {
+		return err
+	}
+	m.extraProperties = extraProperties
+	m.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (m *MetricBaseline) MarshalJSON() ([]byte, error) {
+	type embed MetricBaseline
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*m),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, m.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (m *MetricBaseline) String() string {
+	if m == nil {
+		return "<nil>"
+	}
+	if len(m.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(m.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(m); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", m)
+}
+
 var (
 	metricEventLeaderboardResponseFieldEnd                      = big.NewInt(1 << 0)
 	metricEventLeaderboardResponseFieldRank                     = big.NewInt(1 << 1)
@@ -21976,6 +22352,109 @@ func NewRewardWebhookEventTypeFromString(s string) (RewardWebhookEventType, erro
 
 func (r RewardWebhookEventType) Ptr() *RewardWebhookEventType {
 	return &r
+}
+
+// Response containing the baselines set and any issues encountered.
+var (
+	setMetricBaselinesResponseFieldBaselines = big.NewInt(1 << 0)
+	setMetricBaselinesResponseFieldIssues    = big.NewInt(1 << 1)
+)
+
+type SetMetricBaselinesResponse struct {
+	// The baselines that were set.
+	Baselines []*MetricBaseline `json:"baselines" url:"baselines"`
+	// Any issues encountered while setting baselines.
+	Issues []*AdminIssue `json:"issues" url:"issues"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SetMetricBaselinesResponse) GetBaselines() []*MetricBaseline {
+	if s == nil {
+		return nil
+	}
+	return s.Baselines
+}
+
+func (s *SetMetricBaselinesResponse) GetIssues() []*AdminIssue {
+	if s == nil {
+		return nil
+	}
+	return s.Issues
+}
+
+func (s *SetMetricBaselinesResponse) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SetMetricBaselinesResponse) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetBaselines sets the Baselines field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetMetricBaselinesResponse) SetBaselines(baselines []*MetricBaseline) {
+	s.Baselines = baselines
+	s.require(setMetricBaselinesResponseFieldBaselines)
+}
+
+// SetIssues sets the Issues field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetMetricBaselinesResponse) SetIssues(issues []*AdminIssue) {
+	s.Issues = issues
+	s.require(setMetricBaselinesResponseFieldIssues)
+}
+
+func (s *SetMetricBaselinesResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler SetMetricBaselinesResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SetMetricBaselinesResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SetMetricBaselinesResponse) MarshalJSON() ([]byte, error) {
+	type embed SetMetricBaselinesResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SetMetricBaselinesResponse) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
 }
 
 // The subscription's current state. Fields you leave out reset to their defaults. Times are ISO 8601; without an offset, they're in the user's timezone.
