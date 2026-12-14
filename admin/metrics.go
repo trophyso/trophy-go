@@ -130,9 +130,10 @@ func (s *SetMetricBaselinesRequest) MarshalJSON() ([]byte, error) {
 }
 
 var (
-	setMetricBaselinesRequestBaselinesItemFieldUser     = big.NewInt(1 << 0)
-	setMetricBaselinesRequestBaselinesItemFieldMetricId = big.NewInt(1 << 1)
-	setMetricBaselinesRequestBaselinesItemFieldValue    = big.NewInt(1 << 2)
+	setMetricBaselinesRequestBaselinesItemFieldUser           = big.NewInt(1 << 0)
+	setMetricBaselinesRequestBaselinesItemFieldMetricId       = big.NewInt(1 << 1)
+	setMetricBaselinesRequestBaselinesItemFieldEventAttribute = big.NewInt(1 << 2)
+	setMetricBaselinesRequestBaselinesItemFieldValue          = big.NewInt(1 << 3)
 )
 
 type SetMetricBaselinesRequestBaselinesItem struct {
@@ -140,7 +141,9 @@ type SetMetricBaselinesRequestBaselinesItem struct {
 	User *trophygo.AdminUpsertedUser `json:"user" url:"user"`
 	// The UUID of the metric.
 	MetricId string `json:"metricId" url:"metricId"`
-	// The user's pre-Trophy total for this metric. Replaces any existing baseline.
+	// An event attribute value. The baseline is then the user's pre-Trophy total for events with that value, and counts toward achievements filtered on it. Without it, the baseline is the user's total for the metric. Set both to count toward both.
+	EventAttribute *trophygo.MetricBaselineEventAttribute `json:"eventAttribute,omitempty" url:"eventAttribute,omitempty"`
+	// The user's pre-Trophy total for this metric, or for the event attribute value. Replaces any existing baseline for the same metric and event attribute value.
 	Value float64 `json:"value" url:"value"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -162,6 +165,13 @@ func (s *SetMetricBaselinesRequestBaselinesItem) GetMetricId() string {
 		return ""
 	}
 	return s.MetricId
+}
+
+func (s *SetMetricBaselinesRequestBaselinesItem) GetEventAttribute() *trophygo.MetricBaselineEventAttribute {
+	if s == nil {
+		return nil
+	}
+	return s.EventAttribute
 }
 
 func (s *SetMetricBaselinesRequestBaselinesItem) GetValue() float64 {
@@ -197,6 +207,13 @@ func (s *SetMetricBaselinesRequestBaselinesItem) SetUser(user *trophygo.AdminUps
 func (s *SetMetricBaselinesRequestBaselinesItem) SetMetricId(metricId string) {
 	s.MetricId = metricId
 	s.require(setMetricBaselinesRequestBaselinesItemFieldMetricId)
+}
+
+// SetEventAttribute sets the EventAttribute field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetMetricBaselinesRequestBaselinesItem) SetEventAttribute(eventAttribute *trophygo.MetricBaselineEventAttribute) {
+	s.EventAttribute = eventAttribute
+	s.require(setMetricBaselinesRequestBaselinesItemFieldEventAttribute)
 }
 
 // SetValue sets the Value field and marks it as non-optional;

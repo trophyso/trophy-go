@@ -29,7 +29,7 @@ type Client struct {
 
 func NewClient(options *core.RequestOptions) *Client {
     if options.SdkVersion == "" {
-        options.SdkVersion = "1.34.0"
+        options.SdkVersion = "1.35.0"
     }
     return &Client{
         Freezes: freezes.NewClient(options),

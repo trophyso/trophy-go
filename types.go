@@ -2474,13 +2474,14 @@ func (a AdminFontFamily) Ptr() *AdminFontFamily {
 
 // An issue encountered while processing an item in an admin API request.
 var (
-	adminIssueFieldId       = big.NewInt(1 << 0)
-	adminIssueFieldUserId   = big.NewInt(1 << 1)
-	adminIssueFieldBoostId  = big.NewInt(1 << 2)
-	adminIssueFieldMetricId = big.NewInt(1 << 3)
-	adminIssueFieldIndex    = big.NewInt(1 << 4)
-	adminIssueFieldSeverity = big.NewInt(1 << 5)
-	adminIssueFieldMessage  = big.NewInt(1 << 6)
+	adminIssueFieldId             = big.NewInt(1 << 0)
+	adminIssueFieldUserId         = big.NewInt(1 << 1)
+	adminIssueFieldBoostId        = big.NewInt(1 << 2)
+	adminIssueFieldMetricId       = big.NewInt(1 << 3)
+	adminIssueFieldEventAttribute = big.NewInt(1 << 4)
+	adminIssueFieldIndex          = big.NewInt(1 << 5)
+	adminIssueFieldSeverity       = big.NewInt(1 << 6)
+	adminIssueFieldMessage        = big.NewInt(1 << 7)
 )
 
 type AdminIssue struct {
@@ -2492,6 +2493,8 @@ type AdminIssue struct {
 	BoostId *string `json:"boostId,omitempty" url:"boostId,omitempty"`
 	// The ID of the metric the issue relates to, when applicable.
 	MetricId *string `json:"metricId,omitempty" url:"metricId,omitempty"`
+	// The event attribute value of the metric baseline the issue relates to, when applicable.
+	EventAttribute *MetricBaselineEventAttribute `json:"eventAttribute,omitempty" url:"eventAttribute,omitempty"`
 	// The zero-based index of the item the issue relates to, when no resource ID exists yet.
 	Index *int `json:"index,omitempty" url:"index,omitempty"`
 	// The severity level of the issue.
@@ -2532,6 +2535,13 @@ func (a *AdminIssue) GetMetricId() *string {
 		return nil
 	}
 	return a.MetricId
+}
+
+func (a *AdminIssue) GetEventAttribute() *MetricBaselineEventAttribute {
+	if a == nil {
+		return nil
+	}
+	return a.EventAttribute
 }
 
 func (a *AdminIssue) GetIndex() *int {
@@ -2595,6 +2605,13 @@ func (a *AdminIssue) SetBoostId(boostId *string) {
 func (a *AdminIssue) SetMetricId(metricId *string) {
 	a.MetricId = metricId
 	a.require(adminIssueFieldMetricId)
+}
+
+// SetEventAttribute sets the EventAttribute field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdminIssue) SetEventAttribute(eventAttribute *MetricBaselineEventAttribute) {
+	a.EventAttribute = eventAttribute
+	a.require(adminIssueFieldEventAttribute)
 }
 
 // SetIndex sets the Index field and marks it as non-optional;
@@ -17338,9 +17355,10 @@ type ListTenantsResponse = []*AdminTenant
 var (
 	metricBaselineFieldUserId                  = big.NewInt(1 << 0)
 	metricBaselineFieldMetricId                = big.NewInt(1 << 1)
-	metricBaselineFieldValue                   = big.NewInt(1 << 2)
-	metricBaselineFieldTotal                   = big.NewInt(1 << 3)
-	metricBaselineFieldCompletedAchievementIds = big.NewInt(1 << 4)
+	metricBaselineFieldEventAttribute          = big.NewInt(1 << 2)
+	metricBaselineFieldValue                   = big.NewInt(1 << 3)
+	metricBaselineFieldTotal                   = big.NewInt(1 << 4)
+	metricBaselineFieldCompletedAchievementIds = big.NewInt(1 << 5)
 )
 
 type MetricBaseline struct {
@@ -17348,9 +17366,11 @@ type MetricBaseline struct {
 	UserId string `json:"userId" url:"userId"`
 	// The UUID of the metric.
 	MetricId string `json:"metricId" url:"metricId"`
-	// The baseline value set for this metric.
+	// The event attribute value the baseline is for, or null for the metric's baseline.
+	EventAttribute *MetricBaselineEventAttribute `json:"eventAttribute,omitempty" url:"eventAttribute,omitempty"`
+	// The baseline value set.
 	Value float64 `json:"value" url:"value"`
-	// The user's lifetime total for this metric, including the baseline.
+	// The user's lifetime total for this metric, or for the event attribute value, including the baseline.
 	Total float64 `json:"total" url:"total"`
 	// IDs of achievements completed by setting this baseline.
 	CompletedAchievementIds []string `json:"completedAchievementIds" url:"completedAchievementIds"`
@@ -17374,6 +17394,13 @@ func (m *MetricBaseline) GetMetricId() string {
 		return ""
 	}
 	return m.MetricId
+}
+
+func (m *MetricBaseline) GetEventAttribute() *MetricBaselineEventAttribute {
+	if m == nil {
+		return nil
+	}
+	return m.EventAttribute
 }
 
 func (m *MetricBaseline) GetValue() float64 {
@@ -17425,6 +17452,13 @@ func (m *MetricBaseline) SetMetricId(metricId string) {
 	m.require(metricBaselineFieldMetricId)
 }
 
+// SetEventAttribute sets the EventAttribute field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *MetricBaseline) SetEventAttribute(eventAttribute *MetricBaselineEventAttribute) {
+	m.EventAttribute = eventAttribute
+	m.require(metricBaselineFieldEventAttribute)
+}
+
 // SetValue sets the Value field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (m *MetricBaseline) SetValue(value float64) {
@@ -17474,6 +17508,109 @@ func (m *MetricBaseline) MarshalJSON() ([]byte, error) {
 }
 
 func (m *MetricBaseline) String() string {
+	if m == nil {
+		return "<nil>"
+	}
+	if len(m.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(m.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(m); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", m)
+}
+
+// An event attribute value a metric baseline is for.
+var (
+	metricBaselineEventAttributeFieldAttributeId    = big.NewInt(1 << 0)
+	metricBaselineEventAttributeFieldAttributeValue = big.NewInt(1 << 1)
+)
+
+type MetricBaselineEventAttribute struct {
+	// The UUID of an active event attribute.
+	AttributeId string `json:"attributeId" url:"attributeId"`
+	// The attribute value.
+	AttributeValue string `json:"attributeValue" url:"attributeValue"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (m *MetricBaselineEventAttribute) GetAttributeId() string {
+	if m == nil {
+		return ""
+	}
+	return m.AttributeId
+}
+
+func (m *MetricBaselineEventAttribute) GetAttributeValue() string {
+	if m == nil {
+		return ""
+	}
+	return m.AttributeValue
+}
+
+func (m *MetricBaselineEventAttribute) GetExtraProperties() map[string]interface{} {
+	if m == nil {
+		return nil
+	}
+	return m.extraProperties
+}
+
+func (m *MetricBaselineEventAttribute) require(field *big.Int) {
+	if m.explicitFields == nil {
+		m.explicitFields = big.NewInt(0)
+	}
+	m.explicitFields.Or(m.explicitFields, field)
+}
+
+// SetAttributeId sets the AttributeId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *MetricBaselineEventAttribute) SetAttributeId(attributeId string) {
+	m.AttributeId = attributeId
+	m.require(metricBaselineEventAttributeFieldAttributeId)
+}
+
+// SetAttributeValue sets the AttributeValue field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *MetricBaselineEventAttribute) SetAttributeValue(attributeValue string) {
+	m.AttributeValue = attributeValue
+	m.require(metricBaselineEventAttributeFieldAttributeValue)
+}
+
+func (m *MetricBaselineEventAttribute) UnmarshalJSON(data []byte) error {
+	type unmarshaler MetricBaselineEventAttribute
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*m = MetricBaselineEventAttribute(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *m)
+	if err != nil {
+		return err
+	}
+	m.extraProperties = extraProperties
+	m.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (m *MetricBaselineEventAttribute) MarshalJSON() ([]byte, error) {
+	type embed MetricBaselineEventAttribute
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*m),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, m.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (m *MetricBaselineEventAttribute) String() string {
 	if m == nil {
 		return "<nil>"
 	}
