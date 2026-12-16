@@ -6,6 +6,7 @@ import (
     achievements "github.com/trophyso/trophy-go/admin/achievements"
     applicationapikeys "github.com/trophyso/trophy-go/admin/applicationapikeys"
     attributes "github.com/trophyso/trophy-go/admin/attributes"
+    entitlements "github.com/trophyso/trophy-go/admin/entitlements"
     environments "github.com/trophyso/trophy-go/admin/environments"
     leaderboards "github.com/trophyso/trophy-go/admin/leaderboards"
     metrics "github.com/trophyso/trophy-go/admin/metrics"
@@ -26,6 +27,7 @@ type Client struct {
     Achievements *achievements.Client
     Rewards *client.Client
     Metrics *metrics.Client
+    Entitlements *entitlements.Client
     Plans *plans.Client
     Subscriptions *subscriptions.Client
     Leaderboards *leaderboards.Client
@@ -43,13 +45,14 @@ type Client struct {
 
 func NewClient(options *core.RequestOptions) *Client {
     if options.SdkVersion == "" {
-        options.SdkVersion = "1.35.0"
+        options.SdkVersion = "1.36.0"
     }
     return &Client{
         Attributes: attributes.NewClient(options),
         Achievements: achievements.NewClient(options),
         Rewards: client.NewClient(options),
         Metrics: metrics.NewClient(options),
+        Entitlements: entitlements.NewClient(options),
         Plans: plans.NewClient(options),
         Subscriptions: subscriptions.NewClient(options),
         Leaderboards: leaderboards.NewClient(options),

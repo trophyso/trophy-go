@@ -2181,6 +2181,187 @@
       }
     },
     {
+      "id": "92628d77-9495-4ad1-a1ca-3178d80c7eaa",
+      "name": "List entitlements - Entitlements list",
+      "request": {
+        "urlPathTemplate": "/entitlements",
+        "method": "GET",
+        "headers": {
+          "X-API-KEY": {
+            "matches": ".+"
+          }
+        },
+        "queryParameters": {
+          "limit": {
+            "equalTo": "1"
+          },
+          "skip": {
+            "equalTo": "1"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "[\n  {\n    \"id\": \"660e8400-e29b-41d4-a716-446655440000\",\n    \"key\": \"unlimited-exports\",\n    \"name\": \"Unlimited exports\",\n    \"description\": \"Export reports to CSV and PDF without monthly limits.\"\n  },\n  {\n    \"id\": \"660e8400-e29b-41d4-a716-446655440001\",\n    \"key\": \"priority-support\",\n    \"name\": \"Priority support\",\n    \"description\": null\n  }\n]",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "92628d77-9495-4ad1-a1ca-3178d80c7eaa",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "7e5c9167-fd1f-425c-b0e7-c5762d79e77c",
+      "name": "Create entitlements - All requests had errors",
+      "request": {
+        "urlPathTemplate": "/entitlements",
+        "method": "POST",
+        "headers": {
+          "X-API-KEY": {
+            "matches": ".+"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"created\": [\n    {\n      \"id\": \"id\",\n      \"key\": \"key\",\n      \"name\": \"name\",\n      \"description\": \"description\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"eventAttribute\": {\n        \"attributeId\": \"4f1c2a9e-7b3d-4e9a-9c51-0d2e5f7b8c34\",\n        \"attributeValue\": \"web\"\n      },\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Key already in use by another entitlement\"\n    },\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"eventAttribute\": {\n        \"attributeId\": \"4f1c2a9e-7b3d-4e9a-9c51-0d2e5f7b8c34\",\n        \"attributeValue\": \"web\"\n      },\n      \"index\": 1,\n      \"severity\": \"error\",\n      \"message\": \"Name must be 1-200 characters\"\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "7e5c9167-fd1f-425c-b0e7-c5762d79e77c",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "34a28f6d-3999-48fa-a74a-cc5094244256",
+      "name": "Delete entitlements - Success with no issues",
+      "request": {
+        "urlPathTemplate": "/entitlements",
+        "method": "DELETE",
+        "headers": {
+          "X-API-KEY": {
+            "matches": ".+"
+          }
+        },
+        "queryParameters": {
+          "ids": {
+            "hasExactly": [
+              {
+                "equalTo": "660e8400-e29b-41d4-a716-446655440000"
+              },
+              {
+                "equalTo": "660e8400-e29b-41d4-a716-446655440001"
+              }
+            ]
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"deleted\": [\n    {\n      \"id\": \"660e8400-e29b-41d4-a716-446655440000\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"eventAttribute\": {\n        \"attributeId\": \"4f1c2a9e-7b3d-4e9a-9c51-0d2e5f7b8c34\",\n        \"attributeValue\": \"web\"\n      },\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "34a28f6d-3999-48fa-a74a-cc5094244256",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "547ec552-1497-4ce4-8477-9b10bbe1980b",
+      "name": "Update entitlements - Success with no issues",
+      "request": {
+        "urlPathTemplate": "/entitlements",
+        "method": "PATCH",
+        "headers": {
+          "X-API-KEY": {
+            "matches": ".+"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"updated\": [\n    {\n      \"id\": \"660e8400-e29b-41d4-a716-446655440000\",\n      \"key\": \"unlimited-exports\",\n      \"name\": \"Unlimited data exports\",\n      \"description\": \"Export CSV, PDF, and JSON reports.\"\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"eventAttribute\": {\n        \"attributeId\": \"4f1c2a9e-7b3d-4e9a-9c51-0d2e5f7b8c34\",\n        \"attributeValue\": \"web\"\n      },\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "547ec552-1497-4ce4-8477-9b10bbe1980b",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "b058e156-f2fd-40b3-8e9d-0a3d8bf7e186",
+      "name": "Get an entitlement by ID - Entitlement",
+      "request": {
+        "urlPathTemplate": "/entitlements/{id}",
+        "method": "GET",
+        "headers": {
+          "X-API-KEY": {
+            "matches": ".+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "660e8400-e29b-41d4-a716-446655440000"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"id\": \"660e8400-e29b-41d4-a716-446655440000\",\n  \"key\": \"unlimited-exports\",\n  \"name\": \"Unlimited exports\",\n  \"description\": \"Export reports to CSV and PDF without monthly limits.\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "b058e156-f2fd-40b3-8e9d-0a3d8bf7e186",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "9cc22521-f96e-4159-92ae-5cc3d0417939",
       "name": "List plans - Plans list",
       "request": {
@@ -2202,7 +2383,7 @@
       },
       "response": {
         "status": 200,
-        "body": "[\n  {\n    \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n    \"key\": \"pro\",\n    \"name\": \"Pro\",\n    \"price\": 10,\n    \"interval\": \"month\",\n    \"intervalCount\": 1,\n    \"worth\": 120\n  },\n  {\n    \"id\": \"550e8400-e29b-41d4-a716-446655440001\",\n    \"key\": \"lifetime\",\n    \"name\": \"Lifetime\",\n    \"price\": 199,\n    \"interval\": null,\n    \"intervalCount\": null,\n    \"worth\": 300\n  }\n]",
+        "body": "[\n  {\n    \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n    \"key\": \"pro\",\n    \"name\": \"Pro\",\n    \"price\": 10,\n    \"interval\": \"month\",\n    \"intervalCount\": 1,\n    \"worth\": 120,\n    \"entitlementIds\": [\n      \"660e8400-e29b-41d4-a716-446655440000\"\n    ]\n  },\n  {\n    \"id\": \"550e8400-e29b-41d4-a716-446655440001\",\n    \"key\": \"lifetime\",\n    \"name\": \"Lifetime\",\n    \"price\": 199,\n    \"interval\": null,\n    \"intervalCount\": null,\n    \"worth\": 300,\n    \"entitlementIds\": [\n      \"entitlementIds\"\n    ]\n  }\n]",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -2234,7 +2415,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"created\": [\n    {\n      \"id\": \"id\",\n      \"key\": \"key\",\n      \"name\": \"name\",\n      \"price\": 1.1,\n      \"interval\": \"day\",\n      \"intervalCount\": 1,\n      \"worth\": 1.1\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"eventAttribute\": {\n        \"attributeId\": \"4f1c2a9e-7b3d-4e9a-9c51-0d2e5f7b8c34\",\n        \"attributeValue\": \"web\"\n      },\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Key already in use by another plan\"\n    },\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"eventAttribute\": {\n        \"attributeId\": \"4f1c2a9e-7b3d-4e9a-9c51-0d2e5f7b8c34\",\n        \"attributeValue\": \"web\"\n      },\n      \"index\": 1,\n      \"severity\": \"error\",\n      \"message\": \"intervalCount needs an interval\"\n    }\n  ]\n}",
+        "body": "{\n  \"created\": [\n    {\n      \"id\": \"id\",\n      \"key\": \"key\",\n      \"name\": \"name\",\n      \"price\": 1.1,\n      \"interval\": \"day\",\n      \"intervalCount\": 1,\n      \"worth\": 1.1,\n      \"entitlementIds\": [\n        \"entitlementIds\"\n      ]\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"eventAttribute\": {\n        \"attributeId\": \"4f1c2a9e-7b3d-4e9a-9c51-0d2e5f7b8c34\",\n        \"attributeValue\": \"web\"\n      },\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Key already in use by another plan\"\n    },\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"eventAttribute\": {\n        \"attributeId\": \"4f1c2a9e-7b3d-4e9a-9c51-0d2e5f7b8c34\",\n        \"attributeValue\": \"web\"\n      },\n      \"index\": 1,\n      \"severity\": \"error\",\n      \"message\": \"intervalCount needs an interval\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -2308,7 +2489,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"updated\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"key\": \"pro\",\n      \"name\": \"Pro (annual)\",\n      \"price\": 100,\n      \"interval\": \"year\",\n      \"intervalCount\": 1,\n      \"worth\": 150\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"eventAttribute\": {\n        \"attributeId\": \"4f1c2a9e-7b3d-4e9a-9c51-0d2e5f7b8c34\",\n        \"attributeValue\": \"web\"\n      },\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
+        "body": "{\n  \"updated\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"key\": \"pro\",\n      \"name\": \"Pro (annual)\",\n      \"price\": 100,\n      \"interval\": \"year\",\n      \"intervalCount\": 1,\n      \"worth\": 150,\n      \"entitlementIds\": [\n        \"660e8400-e29b-41d4-a716-446655440000\"\n      ]\n    }\n  ],\n  \"issues\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"userId\": \"user-123\",\n      \"boostId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"metricId\": \"d01dcbcb-d51e-4c12-b054-dc811dcdc623\",\n      \"eventAttribute\": {\n        \"attributeId\": \"4f1c2a9e-7b3d-4e9a-9c51-0d2e5f7b8c34\",\n        \"attributeValue\": \"web\"\n      },\n      \"index\": 0,\n      \"severity\": \"error\",\n      \"message\": \"Would exceed maximum freeze limit\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -2344,7 +2525,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n  \"key\": \"pro\",\n  \"name\": \"Pro\",\n  \"price\": 10,\n  \"interval\": \"month\",\n  \"intervalCount\": 1,\n  \"worth\": 120\n}",
+        "body": "{\n  \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n  \"key\": \"pro\",\n  \"name\": \"Pro\",\n  \"price\": 10,\n  \"interval\": \"month\",\n  \"intervalCount\": 1,\n  \"worth\": 120,\n  \"entitlementIds\": [\n    \"660e8400-e29b-41d4-a716-446655440000\"\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -4213,6 +4394,6 @@
     }
   ],
   "meta": {
-    "total": 112
+    "total": 117
   }
 }

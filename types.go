@@ -2221,6 +2221,143 @@ func (a AdminCurrency) Ptr() *AdminCurrency {
 	return &a
 }
 
+// An entitlement unlocked by one or more plans.
+var (
+	adminEntitlementFieldId          = big.NewInt(1 << 0)
+	adminEntitlementFieldKey         = big.NewInt(1 << 1)
+	adminEntitlementFieldName        = big.NewInt(1 << 2)
+	adminEntitlementFieldDescription = big.NewInt(1 << 3)
+)
+
+type AdminEntitlement struct {
+	// The entitlement's ID.
+	Id string `json:"id" url:"id"`
+	// The entitlement's key.
+	Key string `json:"key" url:"key"`
+	// The entitlement's name.
+	Name string `json:"name" url:"name"`
+	// Description of what this entitlement unlocks, or `null`.
+	Description *string `json:"description,omitempty" url:"description,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (a *AdminEntitlement) GetId() string {
+	if a == nil {
+		return ""
+	}
+	return a.Id
+}
+
+func (a *AdminEntitlement) GetKey() string {
+	if a == nil {
+		return ""
+	}
+	return a.Key
+}
+
+func (a *AdminEntitlement) GetName() string {
+	if a == nil {
+		return ""
+	}
+	return a.Name
+}
+
+func (a *AdminEntitlement) GetDescription() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Description
+}
+
+func (a *AdminEntitlement) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
+	return a.extraProperties
+}
+
+func (a *AdminEntitlement) require(field *big.Int) {
+	if a.explicitFields == nil {
+		a.explicitFields = big.NewInt(0)
+	}
+	a.explicitFields.Or(a.explicitFields, field)
+}
+
+// SetId sets the Id field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdminEntitlement) SetId(id string) {
+	a.Id = id
+	a.require(adminEntitlementFieldId)
+}
+
+// SetKey sets the Key field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdminEntitlement) SetKey(key string) {
+	a.Key = key
+	a.require(adminEntitlementFieldKey)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdminEntitlement) SetName(name string) {
+	a.Name = name
+	a.require(adminEntitlementFieldName)
+}
+
+// SetDescription sets the Description field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdminEntitlement) SetDescription(description *string) {
+	a.Description = description
+	a.require(adminEntitlementFieldDescription)
+}
+
+func (a *AdminEntitlement) UnmarshalJSON(data []byte) error {
+	type unmarshaler AdminEntitlement
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*a = AdminEntitlement(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *a)
+	if err != nil {
+		return err
+	}
+	a.extraProperties = extraProperties
+	a.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (a *AdminEntitlement) MarshalJSON() ([]byte, error) {
+	type embed AdminEntitlement
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*a),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (a *AdminEntitlement) String() string {
+	if a == nil {
+		return "<nil>"
+	}
+	if len(a.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(a); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", a)
+}
+
 // An active environment in the organisation.
 var (
 	adminEnvironmentFieldName     = big.NewInt(1 << 0)
@@ -3241,13 +3378,14 @@ func (a *AdminLeaderboardUserAttributesItem) String() string {
 
 // A plan. Amounts are in your settings' `currency`.
 var (
-	adminPlanFieldId            = big.NewInt(1 << 0)
-	adminPlanFieldKey           = big.NewInt(1 << 1)
-	adminPlanFieldName          = big.NewInt(1 << 2)
-	adminPlanFieldPrice         = big.NewInt(1 << 3)
-	adminPlanFieldInterval      = big.NewInt(1 << 4)
-	adminPlanFieldIntervalCount = big.NewInt(1 << 5)
-	adminPlanFieldWorth         = big.NewInt(1 << 6)
+	adminPlanFieldId             = big.NewInt(1 << 0)
+	adminPlanFieldKey            = big.NewInt(1 << 1)
+	adminPlanFieldName           = big.NewInt(1 << 2)
+	adminPlanFieldPrice          = big.NewInt(1 << 3)
+	adminPlanFieldInterval       = big.NewInt(1 << 4)
+	adminPlanFieldIntervalCount  = big.NewInt(1 << 5)
+	adminPlanFieldWorth          = big.NewInt(1 << 6)
+	adminPlanFieldEntitlementIds = big.NewInt(1 << 7)
 )
 
 type AdminPlan struct {
@@ -3265,6 +3403,8 @@ type AdminPlan struct {
 	IntervalCount *int `json:"intervalCount,omitempty" url:"intervalCount,omitempty"`
 	// What a subscriber to the plan is worth to you, like their lifetime value (LTV).
 	Worth float64 `json:"worth" url:"worth"`
+	// Entitlement IDs attached to this plan.
+	EntitlementIds []string `json:"entitlementIds" url:"entitlementIds"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -3320,6 +3460,13 @@ func (a *AdminPlan) GetWorth() float64 {
 		return 0
 	}
 	return a.Worth
+}
+
+func (a *AdminPlan) GetEntitlementIds() []string {
+	if a == nil {
+		return nil
+	}
+	return a.EntitlementIds
 }
 
 func (a *AdminPlan) GetExtraProperties() map[string]interface{} {
@@ -3383,6 +3530,13 @@ func (a *AdminPlan) SetIntervalCount(intervalCount *int) {
 func (a *AdminPlan) SetWorth(worth float64) {
 	a.Worth = worth
 	a.require(adminPlanFieldWorth)
+}
+
+// SetEntitlementIds sets the EntitlementIds field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdminPlan) SetEntitlementIds(entitlementIds []string) {
+	a.EntitlementIds = entitlementIds
+	a.require(adminPlanFieldEntitlementIds)
 }
 
 func (a *AdminPlan) UnmarshalJSON(data []byte) error {
@@ -9320,6 +9474,232 @@ func (c *CreateAttributesResponse) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
+// An entitlement to create.
+var (
+	createEntitlementRequestItemFieldKey         = big.NewInt(1 << 0)
+	createEntitlementRequestItemFieldName        = big.NewInt(1 << 1)
+	createEntitlementRequestItemFieldDescription = big.NewInt(1 << 2)
+)
+
+type CreateEntitlementRequestItem struct {
+	// A unique key for the entitlement. 1–100 letters, numbers, hyphens or underscores, except `plural` and `singular`. Can't be changed.
+	Key string `json:"key" url:"key"`
+	// The entitlement name.
+	Name string `json:"name" url:"name"`
+	// Optional description of what this entitlement unlocks.
+	Description *string `json:"description,omitempty" url:"description,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CreateEntitlementRequestItem) GetKey() string {
+	if c == nil {
+		return ""
+	}
+	return c.Key
+}
+
+func (c *CreateEntitlementRequestItem) GetName() string {
+	if c == nil {
+		return ""
+	}
+	return c.Name
+}
+
+func (c *CreateEntitlementRequestItem) GetDescription() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Description
+}
+
+func (c *CreateEntitlementRequestItem) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CreateEntitlementRequestItem) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetKey sets the Key field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateEntitlementRequestItem) SetKey(key string) {
+	c.Key = key
+	c.require(createEntitlementRequestItemFieldKey)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateEntitlementRequestItem) SetName(name string) {
+	c.Name = name
+	c.require(createEntitlementRequestItemFieldName)
+}
+
+// SetDescription sets the Description field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateEntitlementRequestItem) SetDescription(description *string) {
+	c.Description = description
+	c.require(createEntitlementRequestItemFieldDescription)
+}
+
+func (c *CreateEntitlementRequestItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateEntitlementRequestItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CreateEntitlementRequestItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CreateEntitlementRequestItem) MarshalJSON() ([]byte, error) {
+	type embed CreateEntitlementRequestItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CreateEntitlementRequestItem) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+// Request body for creating entitlements.
+type CreateEntitlementsRequest = []*CreateEntitlementRequestItem
+
+// Response containing created entitlements and any per-item issues.
+var (
+	createEntitlementsResponseFieldCreated = big.NewInt(1 << 0)
+	createEntitlementsResponseFieldIssues  = big.NewInt(1 << 1)
+)
+
+type CreateEntitlementsResponse struct {
+	// Array of successfully created entitlements.
+	Created []*AdminEntitlement `json:"created" url:"created"`
+	// Array of issues encountered during entitlement creation.
+	Issues []*AdminIssue `json:"issues" url:"issues"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CreateEntitlementsResponse) GetCreated() []*AdminEntitlement {
+	if c == nil {
+		return nil
+	}
+	return c.Created
+}
+
+func (c *CreateEntitlementsResponse) GetIssues() []*AdminIssue {
+	if c == nil {
+		return nil
+	}
+	return c.Issues
+}
+
+func (c *CreateEntitlementsResponse) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CreateEntitlementsResponse) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetCreated sets the Created field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateEntitlementsResponse) SetCreated(created []*AdminEntitlement) {
+	c.Created = created
+	c.require(createEntitlementsResponseFieldCreated)
+}
+
+// SetIssues sets the Issues field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateEntitlementsResponse) SetIssues(issues []*AdminIssue) {
+	c.Issues = issues
+	c.require(createEntitlementsResponseFieldIssues)
+}
+
+func (c *CreateEntitlementsResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateEntitlementsResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CreateEntitlementsResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CreateEntitlementsResponse) MarshalJSON() ([]byte, error) {
+	type embed CreateEntitlementsResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CreateEntitlementsResponse) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
 // A leaderboard to create.
 var (
 	createLeaderboardRequestItemFieldName                = big.NewInt(1 << 0)
@@ -10216,12 +10596,13 @@ func (c *CreateMetricsResponse) String() string {
 
 // A plan to create. Amounts are in your settings' `currency`.
 var (
-	createPlanRequestItemFieldKey           = big.NewInt(1 << 0)
-	createPlanRequestItemFieldName          = big.NewInt(1 << 1)
-	createPlanRequestItemFieldPrice         = big.NewInt(1 << 2)
-	createPlanRequestItemFieldInterval      = big.NewInt(1 << 3)
-	createPlanRequestItemFieldIntervalCount = big.NewInt(1 << 4)
-	createPlanRequestItemFieldWorth         = big.NewInt(1 << 5)
+	createPlanRequestItemFieldKey            = big.NewInt(1 << 0)
+	createPlanRequestItemFieldName           = big.NewInt(1 << 1)
+	createPlanRequestItemFieldPrice          = big.NewInt(1 << 2)
+	createPlanRequestItemFieldInterval       = big.NewInt(1 << 3)
+	createPlanRequestItemFieldIntervalCount  = big.NewInt(1 << 4)
+	createPlanRequestItemFieldWorth          = big.NewInt(1 << 5)
+	createPlanRequestItemFieldEntitlementIds = big.NewInt(1 << 6)
 )
 
 type CreatePlanRequestItem struct {
@@ -10237,6 +10618,8 @@ type CreatePlanRequestItem struct {
 	IntervalCount *int `json:"intervalCount,omitempty" url:"intervalCount,omitempty"`
 	// What a subscriber to the plan is worth to you, like their lifetime value (LTV).
 	Worth float64 `json:"worth" url:"worth"`
+	// Optional list of entitlement IDs to attach to this plan.
+	EntitlementIds []string `json:"entitlementIds,omitempty" url:"entitlementIds,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -10285,6 +10668,13 @@ func (c *CreatePlanRequestItem) GetWorth() float64 {
 		return 0
 	}
 	return c.Worth
+}
+
+func (c *CreatePlanRequestItem) GetEntitlementIds() []string {
+	if c == nil {
+		return nil
+	}
+	return c.EntitlementIds
 }
 
 func (c *CreatePlanRequestItem) GetExtraProperties() map[string]interface{} {
@@ -10341,6 +10731,13 @@ func (c *CreatePlanRequestItem) SetIntervalCount(intervalCount *int) {
 func (c *CreatePlanRequestItem) SetWorth(worth float64) {
 	c.Worth = worth
 	c.require(createPlanRequestItemFieldWorth)
+}
+
+// SetEntitlementIds sets the EntitlementIds field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreatePlanRequestItem) SetEntitlementIds(entitlementIds []string) {
+	c.EntitlementIds = entitlementIds
+	c.require(createPlanRequestItemFieldEntitlementIds)
 }
 
 func (c *CreatePlanRequestItem) UnmarshalJSON(data []byte) error {
@@ -14926,6 +15323,109 @@ func (d *DeleteAttributesResponse) String() string {
 	return fmt.Sprintf("%#v", d)
 }
 
+// Response containing deleted entitlements represented by ID and any per-item issues.
+var (
+	deleteEntitlementsResponseFieldDeleted = big.NewInt(1 << 0)
+	deleteEntitlementsResponseFieldIssues  = big.NewInt(1 << 1)
+)
+
+type DeleteEntitlementsResponse struct {
+	// Array of deleted entitlements represented by ID.
+	Deleted []*DeletedResource `json:"deleted" url:"deleted"`
+	// Array of issues encountered during entitlement deletion.
+	Issues []*AdminIssue `json:"issues" url:"issues"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (d *DeleteEntitlementsResponse) GetDeleted() []*DeletedResource {
+	if d == nil {
+		return nil
+	}
+	return d.Deleted
+}
+
+func (d *DeleteEntitlementsResponse) GetIssues() []*AdminIssue {
+	if d == nil {
+		return nil
+	}
+	return d.Issues
+}
+
+func (d *DeleteEntitlementsResponse) GetExtraProperties() map[string]interface{} {
+	if d == nil {
+		return nil
+	}
+	return d.extraProperties
+}
+
+func (d *DeleteEntitlementsResponse) require(field *big.Int) {
+	if d.explicitFields == nil {
+		d.explicitFields = big.NewInt(0)
+	}
+	d.explicitFields.Or(d.explicitFields, field)
+}
+
+// SetDeleted sets the Deleted field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DeleteEntitlementsResponse) SetDeleted(deleted []*DeletedResource) {
+	d.Deleted = deleted
+	d.require(deleteEntitlementsResponseFieldDeleted)
+}
+
+// SetIssues sets the Issues field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DeleteEntitlementsResponse) SetIssues(issues []*AdminIssue) {
+	d.Issues = issues
+	d.require(deleteEntitlementsResponseFieldIssues)
+}
+
+func (d *DeleteEntitlementsResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler DeleteEntitlementsResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*d = DeleteEntitlementsResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *d)
+	if err != nil {
+		return err
+	}
+	d.extraProperties = extraProperties
+	d.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (d *DeleteEntitlementsResponse) MarshalJSON() ([]byte, error) {
+	type embed DeleteEntitlementsResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*d),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, d.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (d *DeleteEntitlementsResponse) String() string {
+	if d == nil {
+		return "<nil>"
+	}
+	if len(d.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(d.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(d); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", d)
+}
+
 // Response containing deleted leaderboards represented by ID and any per-item issues.
 var (
 	deleteLeaderboardsResponseFieldDeleted = big.NewInt(1 << 0)
@@ -17314,6 +17814,9 @@ type ListAchievementsResponse = []*AdminAchievement
 
 // A paginated list of attributes.
 type ListAttributesResponse = []*AdminAttribute
+
+// A paginated list of entitlements.
+type ListEntitlementsResponse = []*AdminEntitlement
 
 // Array of active environments ordered by priority.
 type ListEnvironmentsResponse = []*AdminEnvironment
@@ -24865,6 +25368,232 @@ func (u *UpdateAttributesResponse) String() string {
 	return fmt.Sprintf("%#v", u)
 }
 
+// Changes to an entitlement. Fields you leave out don't change.
+var (
+	updateEntitlementRequestItemFieldId          = big.NewInt(1 << 0)
+	updateEntitlementRequestItemFieldName        = big.NewInt(1 << 1)
+	updateEntitlementRequestItemFieldDescription = big.NewInt(1 << 2)
+)
+
+type UpdateEntitlementRequestItem struct {
+	// The entitlement's ID.
+	Id string `json:"id" url:"id"`
+	// The new name.
+	Name *string `json:"name,omitempty" url:"name,omitempty"`
+	// The new description, or `null` to clear it.
+	Description *string `json:"description,omitempty" url:"description,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UpdateEntitlementRequestItem) GetId() string {
+	if u == nil {
+		return ""
+	}
+	return u.Id
+}
+
+func (u *UpdateEntitlementRequestItem) GetName() *string {
+	if u == nil {
+		return nil
+	}
+	return u.Name
+}
+
+func (u *UpdateEntitlementRequestItem) GetDescription() *string {
+	if u == nil {
+		return nil
+	}
+	return u.Description
+}
+
+func (u *UpdateEntitlementRequestItem) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UpdateEntitlementRequestItem) require(field *big.Int) {
+	if u.explicitFields == nil {
+		u.explicitFields = big.NewInt(0)
+	}
+	u.explicitFields.Or(u.explicitFields, field)
+}
+
+// SetId sets the Id field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateEntitlementRequestItem) SetId(id string) {
+	u.Id = id
+	u.require(updateEntitlementRequestItemFieldId)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateEntitlementRequestItem) SetName(name *string) {
+	u.Name = name
+	u.require(updateEntitlementRequestItemFieldName)
+}
+
+// SetDescription sets the Description field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateEntitlementRequestItem) SetDescription(description *string) {
+	u.Description = description
+	u.require(updateEntitlementRequestItemFieldDescription)
+}
+
+func (u *UpdateEntitlementRequestItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateEntitlementRequestItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UpdateEntitlementRequestItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UpdateEntitlementRequestItem) MarshalJSON() ([]byte, error) {
+	type embed UpdateEntitlementRequestItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UpdateEntitlementRequestItem) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
+}
+
+// Request body for updating entitlements.
+type UpdateEntitlementsRequest = []*UpdateEntitlementRequestItem
+
+// Response containing updated entitlements and any per-item issues identified by entitlement ID.
+var (
+	updateEntitlementsResponseFieldUpdated = big.NewInt(1 << 0)
+	updateEntitlementsResponseFieldIssues  = big.NewInt(1 << 1)
+)
+
+type UpdateEntitlementsResponse struct {
+	// Array of successfully updated entitlements.
+	Updated []*AdminEntitlement `json:"updated" url:"updated"`
+	// Array of issues encountered during entitlement update.
+	Issues []*AdminIssue `json:"issues" url:"issues"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UpdateEntitlementsResponse) GetUpdated() []*AdminEntitlement {
+	if u == nil {
+		return nil
+	}
+	return u.Updated
+}
+
+func (u *UpdateEntitlementsResponse) GetIssues() []*AdminIssue {
+	if u == nil {
+		return nil
+	}
+	return u.Issues
+}
+
+func (u *UpdateEntitlementsResponse) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UpdateEntitlementsResponse) require(field *big.Int) {
+	if u.explicitFields == nil {
+		u.explicitFields = big.NewInt(0)
+	}
+	u.explicitFields.Or(u.explicitFields, field)
+}
+
+// SetUpdated sets the Updated field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateEntitlementsResponse) SetUpdated(updated []*AdminEntitlement) {
+	u.Updated = updated
+	u.require(updateEntitlementsResponseFieldUpdated)
+}
+
+// SetIssues sets the Issues field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateEntitlementsResponse) SetIssues(issues []*AdminIssue) {
+	u.Issues = issues
+	u.require(updateEntitlementsResponseFieldIssues)
+}
+
+func (u *UpdateEntitlementsResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateEntitlementsResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UpdateEntitlementsResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UpdateEntitlementsResponse) MarshalJSON() ([]byte, error) {
+	type embed UpdateEntitlementsResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UpdateEntitlementsResponse) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
+}
+
 // A leaderboard update object. `id` is required. Once a leaderboard has been activated, the dashboard-imposed restrictions on ranking configuration and scheduling changes still apply.
 var (
 	updateLeaderboardRequestItemFieldId                  = big.NewInt(1 << 0)
@@ -25777,12 +26506,13 @@ func (u *UpdateMetricsResponse) String() string {
 
 // Changes to a plan. Fields you leave out don't change.
 var (
-	updatePlanRequestItemFieldId            = big.NewInt(1 << 0)
-	updatePlanRequestItemFieldName          = big.NewInt(1 << 1)
-	updatePlanRequestItemFieldPrice         = big.NewInt(1 << 2)
-	updatePlanRequestItemFieldInterval      = big.NewInt(1 << 3)
-	updatePlanRequestItemFieldIntervalCount = big.NewInt(1 << 4)
-	updatePlanRequestItemFieldWorth         = big.NewInt(1 << 5)
+	updatePlanRequestItemFieldId             = big.NewInt(1 << 0)
+	updatePlanRequestItemFieldName           = big.NewInt(1 << 1)
+	updatePlanRequestItemFieldPrice          = big.NewInt(1 << 2)
+	updatePlanRequestItemFieldInterval       = big.NewInt(1 << 3)
+	updatePlanRequestItemFieldIntervalCount  = big.NewInt(1 << 4)
+	updatePlanRequestItemFieldWorth          = big.NewInt(1 << 5)
+	updatePlanRequestItemFieldEntitlementIds = big.NewInt(1 << 6)
 )
 
 type UpdatePlanRequestItem struct {
@@ -25798,6 +26528,8 @@ type UpdatePlanRequestItem struct {
 	IntervalCount *int `json:"intervalCount,omitempty" url:"intervalCount,omitempty"`
 	// The new worth (LTV).
 	Worth *float64 `json:"worth,omitempty" url:"worth,omitempty"`
+	// Replaces the plan's attached entitlements with these entitlement IDs. Leave out to keep existing attachments; pass `[]` to clear them.
+	EntitlementIds []string `json:"entitlementIds,omitempty" url:"entitlementIds,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -25846,6 +26578,13 @@ func (u *UpdatePlanRequestItem) GetWorth() *float64 {
 		return nil
 	}
 	return u.Worth
+}
+
+func (u *UpdatePlanRequestItem) GetEntitlementIds() []string {
+	if u == nil {
+		return nil
+	}
+	return u.EntitlementIds
 }
 
 func (u *UpdatePlanRequestItem) GetExtraProperties() map[string]interface{} {
@@ -25902,6 +26641,13 @@ func (u *UpdatePlanRequestItem) SetIntervalCount(intervalCount *int) {
 func (u *UpdatePlanRequestItem) SetWorth(worth *float64) {
 	u.Worth = worth
 	u.require(updatePlanRequestItemFieldWorth)
+}
+
+// SetEntitlementIds sets the EntitlementIds field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdatePlanRequestItem) SetEntitlementIds(entitlementIds []string) {
+	u.EntitlementIds = entitlementIds
+	u.require(updatePlanRequestItemFieldEntitlementIds)
 }
 
 func (u *UpdatePlanRequestItem) UnmarshalJSON(data []byte) error {

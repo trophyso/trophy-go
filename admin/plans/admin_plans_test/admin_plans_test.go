@@ -129,6 +129,9 @@ func TestAdminPlansCreateWithWireMock(
                 ),
                 Interval: trophygo.AdminPlanIntervalMonth.Ptr(),
                 Worth: 120,
+                EntitlementIds: []string{
+                    "660e8400-e29b-41d4-a716-446655440000",
+                },
             },
             &trophygo.CreatePlanRequestItem{
                 Key: "quarterly",

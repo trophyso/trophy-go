@@ -4369,6 +4369,350 @@ client.Admin.Metrics.SetBaselines(
 </dl>
 </details>
 
+## Admin Entitlements
+<details><summary><code>client.Admin.Entitlements.List() -> trophygo.ListEntitlementsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List entitlements.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &admin.EntitlementsListRequest{
+        Limit: trophygo.Int(
+            1,
+        ),
+        Skip: trophygo.Int(
+            1,
+        ),
+    }
+client.Admin.Entitlements.List(
+        context.TODO(),
+        request,
+    )
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**limit:** `*int` — Number of records to return.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**skip:** `*int` — Number of records to skip from the start of the list.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Admin.Entitlements.Create(request) -> *trophygo.CreateEntitlementsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create entitlements.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := []*trophygo.CreateEntitlementRequestItem{
+        &trophygo.CreateEntitlementRequestItem{
+            Key: "unlimited-exports",
+            Name: "Unlimited exports",
+            Description: trophygo.String(
+                "Export reports to CSV and PDF without monthly limits.",
+            ),
+        },
+        &trophygo.CreateEntitlementRequestItem{
+            Key: "priority-support",
+            Name: "Priority support",
+        },
+    }
+client.Admin.Entitlements.Create(
+        context.TODO(),
+        request,
+    )
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `trophygo.CreateEntitlementsRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Admin.Entitlements.Delete() -> *trophygo.DeleteEntitlementsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete entitlements by ID. Deleted entitlements are removed from any plans they were attached to.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &admin.EntitlementsDeleteRequest{
+        Ids: []*string{
+            trophygo.String(
+                "660e8400-e29b-41d4-a716-446655440000",
+            ),
+            trophygo.String(
+                "660e8400-e29b-41d4-a716-446655440001",
+            ),
+        },
+    }
+client.Admin.Entitlements.Delete(
+        context.TODO(),
+        request,
+    )
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**ids:** `*string` — Entitlement IDs to delete. Repeat the query param or provide a comma-separated list.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Admin.Entitlements.Update(request) -> *trophygo.UpdateEntitlementsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update entitlements by ID. Fields you leave out don't change.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := []*trophygo.UpdateEntitlementRequestItem{
+        &trophygo.UpdateEntitlementRequestItem{
+            Id: "660e8400-e29b-41d4-a716-446655440000",
+            Name: trophygo.String(
+                "Unlimited data exports",
+            ),
+            Description: trophygo.String(
+                "Export CSV, PDF, and JSON reports.",
+            ),
+        },
+        &trophygo.UpdateEntitlementRequestItem{
+            Id: "660e8400-e29b-41d4-a716-446655440001",
+        },
+    }
+client.Admin.Entitlements.Update(
+        context.TODO(),
+        request,
+    )
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `trophygo.UpdateEntitlementsRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Admin.Entitlements.Get(Id) -> *trophygo.AdminEntitlement</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get an entitlement by ID.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+client.Admin.Entitlements.Get(
+        context.TODO(),
+        "660e8400-e29b-41d4-a716-446655440000",
+    )
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — The UUID of the entitlement to retrieve.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Admin Plans
 <details><summary><code>client.Admin.Plans.List() -> trophygo.ListPlansResponse</code></summary>
 <dl>
@@ -4480,6 +4824,9 @@ request := []*trophygo.CreatePlanRequestItem{
             ),
             Interval: trophygo.AdminPlanIntervalMonth.Ptr(),
             Worth: 120,
+            EntitlementIds: []string{
+                "660e8400-e29b-41d4-a716-446655440000",
+            },
         },
         &trophygo.CreatePlanRequestItem{
             Key: "quarterly",
