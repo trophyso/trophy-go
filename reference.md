@@ -5304,6 +5304,97 @@ client.Admin.Subscriptions.Delete(
 </dl>
 </details>
 
+## Admin Points
+<details><summary><code>client.Admin.Points.SetTotals(request) -> *trophygo.SetPointsTotalsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Set users' totals in points systems.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &admin.SetPointsTotalsRequest{
+        Totals: []*admin.SetPointsTotalsRequestTotalsItem{
+            &admin.SetPointsTotalsRequestTotalsItem{
+                User: &trophygo.AdminUpsertedUser{
+                    Id: "user-123",
+                    Email: trophygo.String(
+                        "user@example.com",
+                    ),
+                    Tz: trophygo.String(
+                        "Europe/London",
+                    ),
+                },
+                SystemId: "0040fe51-6bce-4b44-b0ad-bddc4e123534",
+                Total: 1200,
+            },
+            &admin.SetPointsTotalsRequestTotalsItem{
+                User: &trophygo.AdminUpsertedUser{
+                    Id: "user-456",
+                },
+                SystemId: "0040fe51-6bce-4b44-b0ad-bddc4e123534",
+                Total: 300,
+            },
+        },
+    }
+client.Admin.Points.SetTotals(
+        context.TODO(),
+        request,
+    )
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**totals:** `[]*admin.SetPointsTotalsRequestTotalsItem` — Totals to set. Maximum 100 per request.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**notify:** `*bool` — Send points webhooks for the changes. Defaults to false.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Admin Leaderboards
 <details><summary><code>client.Admin.Leaderboards.List() -> trophygo.ListLeaderboardsResponse</code></summary>
 <dl>

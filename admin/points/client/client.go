@@ -3,16 +3,22 @@
 package client
 
 import (
+    context "context"
+
+    trophygo "github.com/trophyso/trophy-go"
+    admin "github.com/trophyso/trophy-go/admin"
     boosts "github.com/trophyso/trophy-go/admin/points/boosts"
     levels "github.com/trophyso/trophy-go/admin/points/levels"
     systems "github.com/trophyso/trophy-go/admin/points/systems"
     triggers "github.com/trophyso/trophy-go/admin/points/triggers"
     core "github.com/trophyso/trophy-go/core"
     internal "github.com/trophyso/trophy-go/internal"
+    option "github.com/trophyso/trophy-go/option"
 )
 
 
 type Client struct {
+    WithRawResponse *RawClient
     Systems *systems.Client
     Boosts *boosts.Client
     Levels *levels.Client
@@ -25,13 +31,14 @@ type Client struct {
 
 func NewClient(options *core.RequestOptions) *Client {
     if options.SdkVersion == "" {
-        options.SdkVersion = "1.36.0"
+        options.SdkVersion = "1.37.0"
     }
     return &Client{
         Systems: systems.NewClient(options),
         Boosts: boosts.NewClient(options),
         Levels: levels.NewClient(options),
         Triggers: triggers.NewClient(options),
+        WithRawResponse: NewRawClient(options),
         options: options,
         baseURL: options.BaseURL,
         caller: internal.NewCaller(
@@ -42,5 +49,22 @@ func NewClient(options *core.RequestOptions) *Client {
             },
         ),
     }
+}
+
+// Set users' totals in points systems.
+func (c *Client) SetTotals(
+    ctx context.Context,
+    request *admin.SetPointsTotalsRequest,
+    opts ...option.RequestOption,
+) (*trophygo.SetPointsTotalsResponse, error){
+    response, err := c.WithRawResponse.SetTotals(
+        ctx,
+        request,
+        opts...,
+    )
+    if err != nil {
+        return nil, err
+    }
+    return response.Body, nil
 }
 

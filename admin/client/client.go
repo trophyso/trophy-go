@@ -30,13 +30,13 @@ type Client struct {
     Entitlements *entitlements.Client
     Plans *plans.Client
     Subscriptions *subscriptions.Client
+    Points *pointsclient.Client
     Leaderboards *leaderboards.Client
     Streaks *streaksclient.Client
     Settings *settings.Client
     ApplicationApiKeys *applicationapikeys.Client
     Environments *environments.Client
     Tenants *tenants.Client
-    Points *pointsclient.Client
 
     options *core.RequestOptions
     baseURL string
@@ -45,7 +45,7 @@ type Client struct {
 
 func NewClient(options *core.RequestOptions) *Client {
     if options.SdkVersion == "" {
-        options.SdkVersion = "1.36.0"
+        options.SdkVersion = "1.37.0"
     }
     return &Client{
         Attributes: attributes.NewClient(options),
@@ -55,13 +55,13 @@ func NewClient(options *core.RequestOptions) *Client {
         Entitlements: entitlements.NewClient(options),
         Plans: plans.NewClient(options),
         Subscriptions: subscriptions.NewClient(options),
+        Points: pointsclient.NewClient(options),
         Leaderboards: leaderboards.NewClient(options),
         Streaks: streaksclient.NewClient(options),
         Settings: settings.NewClient(options),
         ApplicationApiKeys: applicationapikeys.NewClient(options),
         Environments: environments.NewClient(options),
         Tenants: tenants.NewClient(options),
-        Points: pointsclient.NewClient(options),
         options: options,
         baseURL: options.BaseURL,
         caller: internal.NewCaller(

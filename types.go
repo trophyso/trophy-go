@@ -2616,9 +2616,10 @@ var (
 	adminIssueFieldBoostId        = big.NewInt(1 << 2)
 	adminIssueFieldMetricId       = big.NewInt(1 << 3)
 	adminIssueFieldEventAttribute = big.NewInt(1 << 4)
-	adminIssueFieldIndex          = big.NewInt(1 << 5)
-	adminIssueFieldSeverity       = big.NewInt(1 << 6)
-	adminIssueFieldMessage        = big.NewInt(1 << 7)
+	adminIssueFieldSystemId       = big.NewInt(1 << 5)
+	adminIssueFieldIndex          = big.NewInt(1 << 6)
+	adminIssueFieldSeverity       = big.NewInt(1 << 7)
+	adminIssueFieldMessage        = big.NewInt(1 << 8)
 )
 
 type AdminIssue struct {
@@ -2632,6 +2633,8 @@ type AdminIssue struct {
 	MetricId *string `json:"metricId,omitempty" url:"metricId,omitempty"`
 	// The event attribute value of the metric baseline the issue relates to, when applicable.
 	EventAttribute *MetricBaselineEventAttribute `json:"eventAttribute,omitempty" url:"eventAttribute,omitempty"`
+	// The ID of the points system the issue relates to, when applicable.
+	SystemId *string `json:"systemId,omitempty" url:"systemId,omitempty"`
 	// The zero-based index of the item the issue relates to, when no resource ID exists yet.
 	Index *int `json:"index,omitempty" url:"index,omitempty"`
 	// The severity level of the issue.
@@ -2679,6 +2682,13 @@ func (a *AdminIssue) GetEventAttribute() *MetricBaselineEventAttribute {
 		return nil
 	}
 	return a.EventAttribute
+}
+
+func (a *AdminIssue) GetSystemId() *string {
+	if a == nil {
+		return nil
+	}
+	return a.SystemId
 }
 
 func (a *AdminIssue) GetIndex() *int {
@@ -2749,6 +2759,13 @@ func (a *AdminIssue) SetMetricId(metricId *string) {
 func (a *AdminIssue) SetEventAttribute(eventAttribute *MetricBaselineEventAttribute) {
 	a.EventAttribute = eventAttribute
 	a.require(adminIssueFieldEventAttribute)
+}
+
+// SetSystemId sets the SystemId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdminIssue) SetSystemId(systemId *string) {
+	a.SystemId = systemId
+	a.require(adminIssueFieldSystemId)
 }
 
 // SetIndex sets the Index field and marks it as non-optional;
@@ -21438,6 +21455,143 @@ func (p *PointsResponse) String() string {
 	return fmt.Sprintf("%#v", p)
 }
 
+// A user's points total.
+var (
+	pointsTotalFieldUserId   = big.NewInt(1 << 0)
+	pointsTotalFieldSystemId = big.NewInt(1 << 1)
+	pointsTotalFieldTotal    = big.NewInt(1 << 2)
+	pointsTotalFieldAdded    = big.NewInt(1 << 3)
+)
+
+type PointsTotal struct {
+	// The ID of the user in your database.
+	UserId string `json:"userId" url:"userId"`
+	// The UUID of the points system.
+	SystemId string `json:"systemId" url:"systemId"`
+	// The user's total in the points system.
+	Total int `json:"total" url:"total"`
+	// The points added to reach the total. Negative if the total went down.
+	Added int `json:"added" url:"added"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *PointsTotal) GetUserId() string {
+	if p == nil {
+		return ""
+	}
+	return p.UserId
+}
+
+func (p *PointsTotal) GetSystemId() string {
+	if p == nil {
+		return ""
+	}
+	return p.SystemId
+}
+
+func (p *PointsTotal) GetTotal() int {
+	if p == nil {
+		return 0
+	}
+	return p.Total
+}
+
+func (p *PointsTotal) GetAdded() int {
+	if p == nil {
+		return 0
+	}
+	return p.Added
+}
+
+func (p *PointsTotal) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *PointsTotal) require(field *big.Int) {
+	if p.explicitFields == nil {
+		p.explicitFields = big.NewInt(0)
+	}
+	p.explicitFields.Or(p.explicitFields, field)
+}
+
+// SetUserId sets the UserId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PointsTotal) SetUserId(userId string) {
+	p.UserId = userId
+	p.require(pointsTotalFieldUserId)
+}
+
+// SetSystemId sets the SystemId field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PointsTotal) SetSystemId(systemId string) {
+	p.SystemId = systemId
+	p.require(pointsTotalFieldSystemId)
+}
+
+// SetTotal sets the Total field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PointsTotal) SetTotal(total int) {
+	p.Total = total
+	p.require(pointsTotalFieldTotal)
+}
+
+// SetAdded sets the Added field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PointsTotal) SetAdded(added int) {
+	p.Added = added
+	p.require(pointsTotalFieldAdded)
+}
+
+func (p *PointsTotal) UnmarshalJSON(data []byte) error {
+	type unmarshaler PointsTotal
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*p = PointsTotal(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *PointsTotal) MarshalJSON() ([]byte, error) {
+	type embed PointsTotal
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *PointsTotal) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
+}
+
 var (
 	pointsTriggerFieldId                    = big.NewInt(1 << 0)
 	pointsTriggerFieldType                  = big.NewInt(1 << 1)
@@ -22105,6 +22259,7 @@ const (
 	PointsTriggerTypeTime         PointsTriggerType = "time"
 	PointsTriggerTypeUserCreation PointsTriggerType = "user_creation"
 	PointsTriggerTypeReward       PointsTriggerType = "reward"
+	PointsTriggerTypeAdjustment   PointsTriggerType = "adjustment"
 )
 
 func NewPointsTriggerTypeFromString(s string) (PointsTriggerType, error) {
@@ -22121,6 +22276,8 @@ func NewPointsTriggerTypeFromString(s string) (PointsTriggerType, error) {
 		return PointsTriggerTypeUserCreation, nil
 	case "reward":
 		return PointsTriggerTypeReward, nil
+	case "adjustment":
+		return PointsTriggerTypeAdjustment, nil
 	}
 	var t PointsTriggerType
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -23083,6 +23240,109 @@ func (s *SetMetricBaselinesResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (s *SetMetricBaselinesResponse) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+// Response containing the totals set and any issues encountered.
+var (
+	setPointsTotalsResponseFieldTotals = big.NewInt(1 << 0)
+	setPointsTotalsResponseFieldIssues = big.NewInt(1 << 1)
+)
+
+type SetPointsTotalsResponse struct {
+	// The totals that were set.
+	Totals []*PointsTotal `json:"totals" url:"totals"`
+	// Any issues encountered while setting totals.
+	Issues []*AdminIssue `json:"issues" url:"issues"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SetPointsTotalsResponse) GetTotals() []*PointsTotal {
+	if s == nil {
+		return nil
+	}
+	return s.Totals
+}
+
+func (s *SetPointsTotalsResponse) GetIssues() []*AdminIssue {
+	if s == nil {
+		return nil
+	}
+	return s.Issues
+}
+
+func (s *SetPointsTotalsResponse) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SetPointsTotalsResponse) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetTotals sets the Totals field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetPointsTotalsResponse) SetTotals(totals []*PointsTotal) {
+	s.Totals = totals
+	s.require(setPointsTotalsResponseFieldTotals)
+}
+
+// SetIssues sets the Issues field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetPointsTotalsResponse) SetIssues(issues []*AdminIssue) {
+	s.Issues = issues
+	s.require(setPointsTotalsResponseFieldIssues)
+}
+
+func (s *SetPointsTotalsResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler SetPointsTotalsResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SetPointsTotalsResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SetPointsTotalsResponse) MarshalJSON() ([]byte, error) {
+	type embed SetPointsTotalsResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SetPointsTotalsResponse) String() string {
 	if s == nil {
 		return "<nil>"
 	}
