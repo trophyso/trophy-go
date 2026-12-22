@@ -3393,7 +3393,7 @@ func (a *AdminLeaderboardUserAttributesItem) String() string {
 	return fmt.Sprintf("%#v", a)
 }
 
-// A plan. Amounts are in your settings' `currency`.
+// A plan: a tier users pay for, like Pro, whatever their billing period. Its price and interval are its usual price, which subscriptions default to; each subscription keeps its own. Amounts are in your settings' `currency`.
 var (
 	adminPlanFieldId             = big.NewInt(1 << 0)
 	adminPlanFieldKey            = big.NewInt(1 << 1)
@@ -3412,11 +3412,11 @@ type AdminPlan struct {
 	Key string `json:"key" url:"key"`
 	// The plan's name.
 	Name string `json:"name" url:"name"`
-	// The price per billing period, or the one-time price of a lifetime plan.
+	// The plan's usual price per billing period, or its one-time price when it has no interval.
 	Price *float64 `json:"price,omitempty" url:"price,omitempty"`
-	// How often the plan renews; `null` for a lifetime plan.
+	// How often the usual price renews; `null` when it's one-time.
 	Interval *AdminPlanInterval `json:"interval,omitempty" url:"interval,omitempty"`
-	// How many intervals make one billing period; `null` for a lifetime plan.
+	// How many intervals make the usual price's billing period; `null` when it's one-time.
 	IntervalCount *int `json:"intervalCount,omitempty" url:"intervalCount,omitempty"`
 	// What a subscriber to the plan is worth to you, like their lifetime value (LTV).
 	Worth float64 `json:"worth" url:"worth"`
@@ -6822,20 +6822,21 @@ var (
 	adminSubscriptionFieldId            = big.NewInt(1 << 0)
 	adminSubscriptionFieldUserId        = big.NewInt(1 << 1)
 	adminSubscriptionFieldKey           = big.NewInt(1 << 2)
-	adminSubscriptionFieldPlan          = big.NewInt(1 << 3)
-	adminSubscriptionFieldProduct       = big.NewInt(1 << 4)
-	adminSubscriptionFieldStatus        = big.NewInt(1 << 5)
-	adminSubscriptionFieldWillRenew     = big.NewInt(1 << 6)
-	adminSubscriptionFieldInterval      = big.NewInt(1 << 7)
-	adminSubscriptionFieldIntervalCount = big.NewInt(1 << 8)
-	adminSubscriptionFieldPrice         = big.NewInt(1 << 9)
-	adminSubscriptionFieldCurrency      = big.NewInt(1 << 10)
-	adminSubscriptionFieldStartedAt     = big.NewInt(1 << 11)
-	adminSubscriptionFieldTrialEndsAt   = big.NewInt(1 << 12)
-	adminSubscriptionFieldPeriodEndsAt  = big.NewInt(1 << 13)
-	adminSubscriptionFieldEndedAt       = big.NewInt(1 << 14)
-	adminSubscriptionFieldCreated       = big.NewInt(1 << 15)
-	adminSubscriptionFieldUpdated       = big.NewInt(1 << 16)
+	adminSubscriptionFieldSource        = big.NewInt(1 << 3)
+	adminSubscriptionFieldPlan          = big.NewInt(1 << 4)
+	adminSubscriptionFieldProduct       = big.NewInt(1 << 5)
+	adminSubscriptionFieldStatus        = big.NewInt(1 << 6)
+	adminSubscriptionFieldWillRenew     = big.NewInt(1 << 7)
+	adminSubscriptionFieldInterval      = big.NewInt(1 << 8)
+	adminSubscriptionFieldIntervalCount = big.NewInt(1 << 9)
+	adminSubscriptionFieldPrice         = big.NewInt(1 << 10)
+	adminSubscriptionFieldCurrency      = big.NewInt(1 << 11)
+	adminSubscriptionFieldStartedAt     = big.NewInt(1 << 12)
+	adminSubscriptionFieldTrialEndsAt   = big.NewInt(1 << 13)
+	adminSubscriptionFieldPeriodEndsAt  = big.NewInt(1 << 14)
+	adminSubscriptionFieldEndedAt       = big.NewInt(1 << 15)
+	adminSubscriptionFieldCreated       = big.NewInt(1 << 16)
+	adminSubscriptionFieldUpdated       = big.NewInt(1 << 17)
 )
 
 type AdminSubscription struct {
@@ -6843,9 +6844,11 @@ type AdminSubscription struct {
 	Id string `json:"id" url:"id"`
 	// The user's ID in your database.
 	UserId string `json:"userId" url:"userId"`
-	// The subscription's key, unique per user.
+	// The subscription's key, unique per user and source. A Stripe subscription's is its ID, and a Stripe one-time purchase's is its Checkout Session ID. A RevenueCat subscription's or one-time purchase's is its ID.
 	Key string `json:"key" url:"key"`
-	// The plan's key, or `null` if the plan was deleted.
+	// Where the subscription comes from. Only `api` subscriptions can be written and deleted through the Admin API; those from Stripe or RevenueCat are read-only.
+	Source AdminSubscriptionSource `json:"source" url:"source"`
+	// The plan's key, or `null` if the plan was deleted, or the subscription's product grants no plan.
 	Plan *string `json:"plan,omitempty" url:"plan,omitempty"`
 	// The product ID, usually from your billing provider.
 	Product *string                 `json:"product,omitempty" url:"product,omitempty"`
@@ -6899,6 +6902,13 @@ func (a *AdminSubscription) GetKey() string {
 		return ""
 	}
 	return a.Key
+}
+
+func (a *AdminSubscription) GetSource() AdminSubscriptionSource {
+	if a == nil {
+		return ""
+	}
+	return a.Source
 }
 
 func (a *AdminSubscription) GetPlan() *string {
@@ -7032,6 +7042,13 @@ func (a *AdminSubscription) SetUserId(userId string) {
 func (a *AdminSubscription) SetKey(key string) {
 	a.Key = key
 	a.require(adminSubscriptionFieldKey)
+}
+
+// SetSource sets the Source field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AdminSubscription) SetSource(source AdminSubscriptionSource) {
+	a.Source = source
+	a.require(adminSubscriptionFieldSource)
 }
 
 // SetPlan sets the Plan field and marks it as non-optional;
@@ -7200,6 +7217,32 @@ func (a *AdminSubscription) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", a)
+}
+
+// Where the subscription comes from. Only `api` subscriptions can be written and deleted through the Admin API; those from Stripe or RevenueCat are read-only.
+type AdminSubscriptionSource string
+
+const (
+	AdminSubscriptionSourceApi        AdminSubscriptionSource = "api"
+	AdminSubscriptionSourceStripe     AdminSubscriptionSource = "stripe"
+	AdminSubscriptionSourceRevenuecat AdminSubscriptionSource = "revenuecat"
+)
+
+func NewAdminSubscriptionSourceFromString(s string) (AdminSubscriptionSource, error) {
+	switch s {
+	case "api":
+		return AdminSubscriptionSourceApi, nil
+	case "stripe":
+		return AdminSubscriptionSourceStripe, nil
+	case "revenuecat":
+		return AdminSubscriptionSourceRevenuecat, nil
+	}
+	var t AdminSubscriptionSource
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (a AdminSubscriptionSource) Ptr() *AdminSubscriptionSource {
+	return &a
 }
 
 type AdminSubscriptionStatus string
@@ -10627,11 +10670,11 @@ type CreatePlanRequestItem struct {
 	Key string `json:"key" url:"key"`
 	// The plan name.
 	Name string `json:"name" url:"name"`
-	// The price per billing period, or the one-time price of a lifetime plan.
+	// The plan's usual price per billing period, or its one-time price when it has no interval.
 	Price *float64 `json:"price,omitempty" url:"price,omitempty"`
-	// How often the plan renews. Leave out, or set to `null`, for a lifetime plan.
+	// How often the usual price renews. Leave out, or set to `null`, when it's one-time.
 	Interval *AdminPlanInterval `json:"interval,omitempty" url:"interval,omitempty"`
-	// How many intervals make one billing period, like 3 with `interval: month` for a quarterly plan. Defaults to 1. Needs an `interval`.
+	// How many intervals make the usual price's billing period, like 3 with `interval: month` for a quarterly price. Defaults to 1. Needs an `interval`.
 	IntervalCount *int `json:"intervalCount,omitempty" url:"intervalCount,omitempty"`
 	// What a subscriber to the plan is worth to you, like their lifetime value (LTV).
 	Worth float64 `json:"worth" url:"worth"`
@@ -26782,7 +26825,7 @@ type UpdatePlanRequestItem struct {
 	Name *string `json:"name,omitempty" url:"name,omitempty"`
 	// The new price, or `null` to clear the price.
 	Price *float64 `json:"price,omitempty" url:"price,omitempty"`
-	// The new interval, which resets `intervalCount` to 1 unless you send one. `null` makes the plan lifetime.
+	// The new interval, which resets `intervalCount` to 1 unless you send one. `null` makes the usual price one-time.
 	Interval *AdminPlanInterval `json:"interval,omitempty" url:"interval,omitempty"`
 	// The new interval count. Needs an interval.
 	IntervalCount *int `json:"intervalCount,omitempty" url:"intervalCount,omitempty"`

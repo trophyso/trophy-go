@@ -23,7 +23,7 @@ type Client struct {
 
 func NewClient(options *core.RequestOptions) *Client {
     if options.SdkVersion == "" {
-        options.SdkVersion = "1.37.0"
+        options.SdkVersion = "1.38.0"
     }
     return &Client{
         WithRawResponse: NewRawClient(options),
@@ -73,7 +73,7 @@ func (c *Client) Set(
     return response.Body, nil
 }
 
-// Delete subscriptions by ID.
+// Delete subscriptions by ID. Subscriptions from Stripe or RevenueCat are read-only, so each of their IDs is returned as an issue.
 func (c *Client) Delete(
     ctx context.Context,
     request *admin.SubscriptionsDeleteRequest,

@@ -45,7 +45,7 @@ type Client struct {
 
 func NewClient(options *core.RequestOptions) *Client {
     if options.SdkVersion == "" {
-        options.SdkVersion = "1.37.0"
+        options.SdkVersion = "1.38.0"
     }
     return &Client{
         Attributes: attributes.NewClient(options),
